@@ -1,0 +1,1859 @@
+-- ============================================================================
+-- BniTHM / Music Result Skin for bmz-player & beatoraja (1920x1080)
+-- ============================================================================
+local header = {
+	type = 7,
+	name = "BniTHM",
+	w = 1920,
+	h = 1080,
+	scene = 3600000,
+	input = 500,
+	fadeout = 500,
+	property = {
+		{name = "Language", def = "English", item = {
+			{name = "English",                       op = 920},
+			{name = "Japanese (日本語)",              op = 921},
+			{name = "Simplified Chinese (简体中文)",   op = 922},
+			{name = "Traditional Chinese (繁體中文)",  op = 923},
+			{name = "Korean (한국어)",                op = 924},
+		}},
+		{name = "UI Theme", def = "LMN (Default)", item = {
+			{name = "LMN (Default)", op = 940},
+			{name = "ORG",           op = 941},
+			{name = "AMZ",           op = 942},
+			{name = "SUN",           op = 943},
+		}},
+		{name = "Score Rate Color", def = "ON (RATING COLOR)", item = {
+			{name = "ON (RATING COLOR)",   op = 930},
+			{name = "OFF (Theme Default)", op = 931},
+		}},
+		{name = "Fadeout Duration", def = "500ms (Default)", item = {
+			{name = "OFF (0ms)",       op = 950},
+			{name = "200ms",           op = 951},
+			{name = "350ms",           op = 952},
+			{name = "500ms (Default)", op = 953},
+			{name = "750ms",           op = 954},
+			{name = "1000ms",          op = 955},
+			{name = "1500ms",          op = 956},
+		}},
+		{name = "Rank Diff Mode", def = "NEXT RANK", item = {
+			{name = "NEXT RANK",    op = 960},
+			{name = "NEAREST RANK", op = 961},
+		}},
+		{name = "UI Background Transparency", def = "0% (Opaque)", item = {
+			{name = "0% (Opaque)",        op = 980},
+			{name = "10%",                op = 981},
+			{name = "20%",                op = 982},
+			{name = "30%",                op = 983},
+			{name = "40%",                op = 984},
+			{name = "50%",                op = 985},
+			{name = "60%",                op = 986},
+			{name = "70%",                op = 987},
+			{name = "80%",                op = 988},
+			{name = "90%",                op = 989},
+			{name = "100% (Transparent)", op = 990},
+		}},
+		{name = "Clear / Failed Animation", def = "ON", item = {
+			{name = "ON",  op = 995},
+			{name = "OFF", op = 996},
+		}},
+		{name = "Dan Badge (Normal)", def = "OFF", item = {
+			{name = "OFF", op = 900},
+			{name = "初段", op = 901},
+			{name = "二段", op = 902},
+			{name = "三段", op = 903},
+			{name = "四段", op = 904},
+			{name = "五段", op = 905},
+			{name = "六段", op = 906},
+			{name = "七段", op = 907},
+			{name = "八段", op = 908},
+			{name = "九段", op = 909},
+			{name = "十段", op = 910},
+		}},
+		{name = "Dan Badge (Insane)", def = "OFF", item = {
+			{name = "OFF",  op = 962},
+			{name = "★1",   op = 963},
+			{name = "★2",   op = 964},
+			{name = "★3",   op = 965},
+			{name = "★4",   op = 966},
+			{name = "★5",   op = 967},
+			{name = "★6",   op = 968},
+			{name = "★7",   op = 969},
+			{name = "★8",   op = 970},
+			{name = "★9",   op = 971},
+			{name = "★10",  op = 972},
+			{name = "★★",   op = 973},
+			{name = "(^^)", op = 974},
+		}},
+		{name = "Dan Badge (Satellite)", def = "OFF", item = {
+			{name = "OFF",  op = 912},
+			{name = "sl0",  op = 913},
+			{name = "sl1",  op = 914},
+			{name = "sl2",  op = 915},
+			{name = "sl3",  op = 916},
+			{name = "sl4",  op = 917},
+			{name = "sl5",  op = 918},
+			{name = "sl6",  op = 919},
+			{name = "sl7",  op = 925},
+			{name = "sl8",  op = 926},
+			{name = "sl9",  op = 927},
+			{name = "sl10", op = 928},
+			{name = "sl11", op = 929},
+			{name = "sl12", op = 932},
+		}},
+		{name = "Dan Badge (Stella)", def = "OFF", item = {
+			{name = "OFF",  op = 933},
+			{name = "st0",  op = 934},
+			{name = "st1",  op = 935},
+			{name = "st2",  op = 936},
+			{name = "st3",  op = 937},
+			{name = "st4",  op = 938},
+			{name = "st5",  op = 939},
+			{name = "st6",  op = 944},
+			{name = "st7",  op = 945},
+			{name = "st8",  op = 946},
+			{name = "st9",  op = 947},
+			{name = "st10", op = 948},
+			{name = "st11", op = 949},
+			{name = "st12", op = 957},
+		}},
+	},
+	filepath = {
+		{name = "CLEAR BG (LMN)",                  path = "bg/clear/*.png"},
+		{name = "CLEAR BG (ORG)",                  path = "bg/clear_classic/*.png"},
+		{name = "CLEAR BG (AMZ)",                  path = "bg/clear_amazon/*.png"},
+		{name = "CLEAR BG (SUN)",                  path = "bg/clear_sun/*.png"},
+		{name = "CLEAR BG (AAA)",                  path = "bg/clear_aaa/*.png"},
+		{name = "CLEAR BG (AA)",                   path = "bg/clear_aa/*.png"},
+		{name = "CLEAR BG (A)",                    path = "bg/clear_a/*.png"},
+		{name = "FAILED BG",                       path = "bg/fail/*.png"},
+		{name = "Player Header BG (3:1 OK / Rec: 412x135+)", path = "bg/player/*.png", def = "default"},
+	},
+	offset = {},
+}
+
+if not skin_config then
+	return header
+end
+
+local main_state = require("main_state")
+local is_bmz = (type(bmz) == "table")
+
+-- 任意で特定のIR名を固定ハイライトしたい場合のみ記入 (空文字 "" の場合はプロファイル表示名 ref=2 / "YOU" で判定)
+local MY_IR_NAME = ""
+
+-- beatoraja / LR2oraja 入力プロセッサ取得 (E1=START / E2=SELECT の直接読み取り用・非対応環境では安全に nil)
+local oraja_input = nil
+if not is_bmz and type(luajava) == "table" and type(luajava.bindClass) == "function" then
+	local ok_ip, ip = pcall(function()
+		local Gdx = luajava.bindClass("com.badlogic.gdx.Gdx")
+		if Gdx == nil or Gdx.app == nil then return nil end
+		local listener = Gdx.app:getApplicationListener()
+		if listener == nil then return nil end
+		return listener:getInputProcessor()
+	end)
+	if ok_ip and ip ~= nil then
+		oraja_input = ip
+	end
+end
+
+-- IRランキング詳細パネル状態 (WMII準拠: 1=IR詳細開 / 2=通常閉、スクロール干渉を防ぐため単一入力ハンドラで制御)
+Expand_op = 2
+local function can_read_select()
+	return is_bmz or (type(main_state.select_pressed) == "function") or (oraja_input ~= nil)
+end
+local function is_select_pressed()
+	if is_bmz then
+		return main_state.option(1921)
+	end
+	if type(main_state.select_pressed) == "function" then
+		local ok, v = pcall(main_state.select_pressed)
+		if ok and v then return true end
+	end
+	if oraja_input ~= nil then
+		local ok, v = pcall(function() return oraja_input:isSelectPressed() end)
+		if ok and v then return true end
+	end
+	return false
+end
+
+-- ゲージ推移グラフ拡大状態 (E1[START] / キーボード2 でトグル切替)
+Gauge_expand = false
+local function is_gauge_zoom_open()
+	return Gauge_expand == true
+end
+local function is_gauge_zoom_closed()
+	return not Gauge_expand
+end
+local oraja_start_fn = nil
+if oraja_input ~= nil then
+	if pcall(function() return oraja_input:startPressed() end) then
+		oraja_start_fn = function() return oraja_input:startPressed() end
+	elseif pcall(function() return oraja_input:isStartPressed() end) then
+		oraja_start_fn = function() return oraja_input:isStartPressed() end
+	end
+end
+local function is_e1_pressed()
+	if is_bmz then
+		return main_state.option(1920)
+	end
+	if type(main_state.start_pressed) == "function" then
+		local ok, v = pcall(main_state.start_pressed)
+		if ok and v then return true end
+	end
+	if oraja_start_fn ~= nil then
+		local ok, v = pcall(oraja_start_fn)
+		if ok and v then return true end
+	end
+	return false
+end
+local function is_kbd_key2_pressed()
+	if type(main_state.key_pressed) ~= "function" then return false end
+	local ok1, p1 = pcall(main_state.key_pressed, 9)   -- libGDX Input.Keys.NUM_2
+	if ok1 and p1 then return true end
+	local ok2, p2 = pcall(main_state.key_pressed, 146) -- libGDX Input.Keys.NUMPAD_2
+	if ok2 and p2 then return true end
+	return false
+end
+
+local function valid_num(v)
+	return v ~= nil and v > -1000000000 and v < 1000000000
+end
+local function get_cur_ex()
+	local v = main_state.number(171)
+	if valid_num(v) and v >= 0 then return v end
+	local v2 = main_state.number(71)
+	if valid_num(v2) and v2 >= 0 then return v2 end
+	return 0
+end
+local function get_best_ex()
+	local v = main_state.number(150)
+	if valid_num(v) and v >= 0 then return v end
+	return -1
+end
+local function get_ex_diff()
+	local d = main_state.number(152)
+	if valid_num(d) then return d end
+	local cur, best = get_cur_ex(), get_best_ex()
+	if best >= 0 then return cur - best end
+	return 0
+end
+local function get_max_score()
+	local notes = main_state.number(74)
+	if not valid_num(notes) or notes <= 0 then notes = main_state.number(106) end
+	if valid_num(notes) and notes > 0 then return notes * 2 end
+	local mx = main_state.number(72)
+	if valid_num(mx) and mx > 0 then return mx end
+	return 0
+end
+local function get_total_notes()
+	local n = main_state.number(74)
+	if valid_num(n) and n > 0 then return n end
+	local n2 = main_state.number(106)
+	if valid_num(n2) and n2 > 0 then return n2 end
+	return 0
+end
+local function get_cur_combo()
+	local c = main_state.number(105)
+	if valid_num(c) and c >= 0 then return c end
+	local c2 = main_state.number(75)
+	if valid_num(c2) and c2 >= 0 then return c2 end
+	return 0
+end
+local function get_cur_miss()
+	local m = main_state.number(177)
+	if valid_num(m) and m >= 0 then return m end
+	local m2 = main_state.number(76)
+	if valid_num(m2) and m2 >= 0 then return m2 end
+	return 0
+end
+local function get_best_miss()
+	local m = main_state.number(176)
+	if valid_num(m) and m >= 0 then return m end
+	local m2 = main_state.number(76)
+	if valid_num(m2) and m2 >= 0 then return m2 end
+	return -1
+end
+local function get_miss_diff()
+	local d = main_state.number(178)
+	if valid_num(d) then return d end
+	local cur, best = get_cur_miss(), get_best_miss()
+	if best >= 0 then return cur - best end
+	return 0
+end
+local function is_miss_updated()
+	local diff = get_miss_diff()
+	if diff < 0 then return true end
+	local best, cur = get_best_miss(), get_cur_miss()
+	return best >= 0 and cur >= 0 and cur < best
+end
+local function is_miss_same()
+	if is_miss_updated() then return false end
+	local diff = get_miss_diff()
+	if diff == 0 then return true end
+	local best, cur = get_best_miss(), get_cur_miss()
+	return best >= 0 and cur >= 0 and cur == best
+end
+local function is_miss_worse()
+	return not is_miss_updated() and not is_miss_same()
+end
+
+local function get_empty_poor()
+	local e1 = main_state.number(421)
+	local e2 = main_state.number(422)
+	if valid_num(e1) and valid_num(e2) and e1 >= 0 and e2 >= 0 then
+		return e1 + e2
+	end
+	local k1 = main_state.number(420)
+	if valid_num(k1) and k1 >= 0 then return k1 end
+	local k2 = main_state.number(426)
+	if valid_num(k2) and k2 >= 0 then return k2 end
+	return 0
+end
+local function get_score_rate_x100()
+	local ri = main_state.number(102)
+	local rd = main_state.number(103)
+	if valid_num(ri) and valid_num(rd) and ri >= 0 and rd >= 0 then
+		return ri * 100 + rd
+	end
+	local ex, mx = get_cur_ex(), get_max_score()
+	if mx > 0 then return math.floor(ex * 10000 / mx) end
+	return 0
+end
+-- 更新前の自己ベスト EX SCORE を取得 (ref 152 差分優先で更新時も正確に逆算)
+local function get_prev_best_ex()
+	local d = main_state.number(152)
+	if valid_num(d) then
+		local prev = get_cur_ex() - d
+		if prev >= 0 then return prev end
+	end
+	local b = get_best_ex()
+	if b >= 0 then return b end
+	return 0
+end
+-- 自己ベストからの SCORE RATE 乖離 (x100 整数)
+local function get_rate_diff_x100()
+	local ex_diff = get_ex_diff()
+	if ex_diff == 0 then return 0 end
+	local mx = get_max_score()
+	if mx <= 0 then return 0 end
+	local cur_r  = get_score_rate_x100()
+	local prev_r = math.floor(get_prev_best_ex() * 10000 / mx)
+	return cur_r - prev_r
+end
+local function get_rate_diff_abs_int()
+	return math.floor(math.abs(get_rate_diff_x100()) / 100)
+end
+local function get_rate_diff_abs_dec()
+	return math.abs(get_rate_diff_x100()) % 100
+end
+local function get_rate_diff_int_digits()
+	local iv = get_rate_diff_abs_int()
+	if iv >= 100 then return 3 end
+	if iv >= 10  then return 2 end
+	return 1
+end
+local function is_rate_updated()
+	return get_ex_diff() > 0 or main_state.option(330) or get_rate_diff_x100() > 0
+end
+local function is_rate_not_updated()
+	return not is_rate_updated()
+end
+
+-- IR 状態・自分行・各行 DJ LEVEL 判定 (WMII準拠: Expand_op 1=開 / 2=閉)
+local function is_ir_detail_open()
+	return Expand_op == 1
+end
+local function is_ir_detail_closed()
+	return Expand_op ~= 1
+end
+local function is_ir_failed()
+	return main_state.option(51) and main_state.option(604)
+end
+local function is_ir_sending()
+	return main_state.option(51)
+		and not main_state.option(602)
+		and not main_state.option(604)
+		and (main_state.option(601) or main_state.option(606) or main_state.option(607))
+end
+local function is_ir_complete()
+	return main_state.option(51) and not is_ir_sending() and not is_ir_failed()
+end
+local function is_ir_row_valid(i)
+	if is_ir_detail_closed() or not is_ir_complete() then return false end
+	local sc = main_state.number(379 + i)
+	return valid_num(sc) and sc >= 0
+end
+local function is_ir_my_row(i)
+	if not is_ir_row_valid(i) then return false end
+	local name = main_state.text(119 + i)
+	if not name or name == "" then return false end
+	name = name:match("^%s*(.-)%s*$")
+	if MY_IR_NAME ~= "" and name == MY_IR_NAME then return true end
+	local p = main_state.text(2)
+	if p and p ~= "" and name == p:match("^%s*(.-)%s*$") then return true end
+	local r, my = main_state.number(389 + i), main_state.number(179)
+	return valid_num(r) and valid_num(my) and r > 0 and r == my and name == "YOU"
+end
+local function get_ir_row_rank(i)
+	if not is_ir_row_valid(i) then return 0 end
+	local sc = main_state.number(379 + i)
+	local mx = get_max_score()
+	if not valid_num(sc) or sc < 0 or mx <= 0 then return 0 end
+	if sc >= math.floor((mx * 8 + 8) / 9) then return 1 end
+	if sc >= math.floor((mx * 7 + 8) / 9) then return 2 end
+	if sc >= math.floor((mx * 6 + 8) / 9) then return 3 end
+	if sc >= math.floor((mx * 5 + 8) / 9) then return 4 end
+	if sc >= math.floor((mx * 4 + 8) / 9) then return 5 end
+	if sc >= math.floor((mx * 3 + 8) / 9) then return 6 end
+	if sc >= math.floor((mx * 2 + 8) / 9) then return 7 end
+	return 8
+end
+
+-- 現在スコア・自己ベストの DJ LEVEL (1=AAA .. 8=F) を Lua で排他計算 (beatoraja/bmz 両対応)
+local function get_rank_idx_from_ex(ex)
+	local mx = get_max_score()
+	if mx <= 0 or not valid_num(ex) or ex < 0 then return 8 end
+	if ex >= math.floor((mx * 8 + 8) / 9) then return 1 end
+	if ex >= math.floor((mx * 7 + 8) / 9) then return 2 end
+	if ex >= math.floor((mx * 6 + 8) / 9) then return 3 end
+	if ex >= math.floor((mx * 5 + 8) / 9) then return 4 end
+	if ex >= math.floor((mx * 4 + 8) / 9) then return 5 end
+	if ex >= math.floor((mx * 3 + 8) / 9) then return 6 end
+	if ex >= math.floor((mx * 2 + 8) / 9) then return 7 end
+	return 8
+end
+local function get_cur_rank_idx()
+	return get_rank_idx_from_ex(get_cur_ex())
+end
+local function get_best_rank_idx()
+	return get_rank_idx_from_ex(get_best_ex())
+end
+
+local RANK_NAMES = {"F", "E", "D", "C", "B", "A", "AA", "AAA", "MAX"}
+-- NEAREST RANK で MAX- 表記に切り替わる厳密境界: MAXまでの整数差 < AAA境界からの整数差
+local function is_nearest_max_zone(ex, mx)
+	if mx <= 0 or not valid_num(ex) or ex < 0 then return false end
+	local aaa = math.floor((mx * 8 + 8) / 9)
+	return ex >= aaa and (mx - ex) < (ex - aaa)
+end
+-- SCORE RATE 段階色分けティア (1:銅[C以下] / 2:銀[B以上] / 3:金[A以上] / 4:プラチナ[AA以上] / 5:虹[AAA MAX-前] / 6:虹極[AAA MAX-以上])
+local function get_score_rate_tier()
+	local ex = get_cur_ex()
+	local mx = get_max_score()
+	local rk = get_rank_idx_from_ex(ex)
+	if rk == 1 then
+		if is_nearest_max_zone(ex, mx) then return 6 end
+		return 5
+	end
+	if rk == 2 then return 4 end
+	if rk == 3 then return 3 end
+	if rk == 4 then return 2 end
+	return 1
+end
+
+local function get_rank_diff_info()
+	local ex = get_cur_ex()
+	local mx = get_max_score()
+	if mx <= 0 then return nil end
+	local borders = {}
+	for i = 0, 9 do
+		borders[i] = math.floor((mx * i + 8) / 9)
+	end
+	local nearest = skin_config.option["Rank Diff Mode"] == 961
+	if ex >= borders[8] then
+		if is_nearest_max_zone(ex, mx) then
+			return { target = "MAX", diff = ex - mx }
+		else
+			return { target = "AAA", diff = ex - borders[8] }
+		end
+	end
+	if nearest then
+		local best_idx, best_dist = 8, math.abs(ex - borders[8])
+		for i = 1, 9 do
+			local d = math.abs(ex - borders[i])
+			if d < best_dist then
+				best_dist = d
+				best_idx = i
+			end
+		end
+		return { target = RANK_NAMES[best_idx], diff = ex - borders[best_idx] }
+	else
+		for i = 2, 9 do
+			if ex < borders[i] then
+				return { target = RANK_NAMES[i], diff = ex - borders[i] }
+			end
+		end
+		return { target = "MAX", diff = ex - mx }
+	end
+end
+
+local function is_rank_diff_target(name)
+	return function()
+		if is_ir_detail_open() then return false end
+		local info = get_rank_diff_info()
+		return info ~= nil and info.target == name
+	end
+end
+local function is_rank_diff_zero()
+	if is_ir_detail_open() then return false end
+	local info = get_rank_diff_info()
+	return info ~= nil and info.diff == 0
+end
+local function is_rank_diff_nonzero()
+	if is_ir_detail_open() then return false end
+	local info = get_rank_diff_info()
+	return info ~= nil and info.diff ~= 0
+end
+
+-- 未取得/通常配置時は 0 (透過Tile0) を返し、下地の白青鍵盤や beatoraja ネイティブ ref=450..456 層を邪魔しない
+local function get_blank_lane_key(slot)
+	return 0
+end
+
+-- プレイ時に開いていた難易度表のみを表記 (table_full=1003 / 予備: table_name=1001 + table_level=1002)
+local function get_table_text()
+	local t3 = main_state.text(1003)
+	if t3 and t3 ~= "" then return t3 end
+	local t1, t2 = main_state.text(1001), main_state.text(1002)
+	if (t1 and t1 ~= "") or (t2 and t2 ~= "") then
+		return ((t1 or "") .. " " .. (t2 or "")):match("^%s*(.-)%s*$")
+	end
+	return ""
+end
+local function has_table_text()
+	return get_table_text() ~= ""
+end
+
+-- 譜面 TOTAL 値取得 (NUMBER_TOTAL = 368: beatoraja / bmz-player 共通)
+local function get_total_text()
+	local v = main_state.number(368)
+	if valid_num(v) and v > 0 then
+		return tostring(math.floor(v))
+	end
+	return "---"
+end
+-- ヘッダー中央バー用 ゲージ残量 % テキスト (NUMBER_GROOVEGAUGE = 107)
+local function get_gauge_hdr_text()
+	local g = main_state.number(107)
+	if valid_num(g) and g >= 0 then
+		return string.format("%d%%", math.floor(g))
+	end
+	return "0%"
+end
+-- JUDGE RANK 未設定時のフォールバック判定 (OPTION_JUDGE_VERYHARD..VERYEASY = 180..184)
+local function is_judge_rank_unknown()
+	return not (main_state.option(180) or main_state.option(181) or main_state.option(182) or main_state.option(183) or main_state.option(184))
+end
+-- 現在表示中ゲージの残量 (x10整数: 0..1000 / 107=整数部, 407=小数第1位、未取得時は -1)
+local function get_cur_gauge_x10()
+	local gi = main_state.number(107)
+	if not valid_num(gi) or gi < 0 then return -1 end
+	local gd = main_state.number(407)
+	if not valid_num(gd) or gd < 0 or gd > 9 then gd = 0 end
+	return math.floor(gi) * 10 + math.floor(gd)
+end
+-- 現在表示中ゲージ残量の帯域 (-1:未取得 / 0:0% / 1:0.1..59.9% / 2:60.0..79.9% / 3:80.0..100%)
+local function get_gauge_band()
+	local gx10 = get_cur_gauge_x10()
+	if gx10 < 0 then return -1 end
+	if gx10 == 0 then return 0 end
+	if gx10 < 600 then return 1 end
+	if gx10 < 800 then return 2 end
+	return 3
+end
+-- 実プレイがアシストオプションによる ASSIST CLEAR か
+local function is_assist_clear_play()
+	local ct = main_state.number(370)
+	return valid_num(ct) and ct == 2
+end
+-- HAZARD ゲージ完走時の上位ランプ種別 (10:MAX / 9:PERFECT / 8:FULL COMBO)
+local function get_hazard_clear_kind()
+	local ex, mx = get_cur_ex(), get_max_score()
+	if mx > 0 and ex >= mx then return 10 end
+	local gd = main_state.number(112)
+	local bd = main_state.number(113)
+	local pr = main_state.number(114)
+	if valid_num(gd) and valid_num(bd) and valid_num(pr)
+	   and gd == 0 and bd == 0 and pr == 0 and mx > 0 then
+		return 9
+	end
+	return 8
+end
+
+-- 日時テキスト (プレイヤー名と同一フォント neon_black.ttf で鮮明表示)
+local function get_date_text()
+	local y  = main_state.number(21)
+	local mo = main_state.number(22)
+	local d  = main_state.number(23)
+	local h  = main_state.number(24)
+	local mi = main_state.number(25)
+	if not valid_num(y)  or y  < 0 then y  = 0 end
+	if not valid_num(mo) or mo < 0 then mo = 0 end
+	if not valid_num(d)  or d  < 0 then d  = 0 end
+	if not valid_num(h)  or h  < 0 then h  = 0 end
+	if not valid_num(mi) or mi < 0 then mi = 0 end
+	return string.format("%02d.%02d.%02d  %02d:%02d", y % 100, mo, d, h, mi)
+end
+
+-- ランダムレーン 1..7 確実解決 (BMZ/beatoraja ref 450..456)
+-- ミラー(1)は 7 6 5 4 3 2 1 の数字付きで表示、正規(0) / S-RANDOM系等は数字なし通常配置
+-- 1P配置オプション取得 (beatoraja/LR2oraja は event_index(42) が正、number(42) はフォールバック)
+local function get_arrange_1p()
+	if type(main_state.event_index) == "function" then
+		local ok, ev = pcall(main_state.event_index, 42)
+		if ok and valid_num(ev) and ev >= 0 and ev <= 11 then
+			return ev
+		end
+	end
+	local n = main_state.number(42)
+	if valid_num(n) and n >= 0 and n <= 11 then
+		return n
+	end
+	return -1
+end
+local function is_mirror_1p()
+	return get_arrange_1p() == 1
+end
+local function is_random_1p()
+	local arr = get_arrange_1p()
+	return arr == 2 or arr == 3 or arr == 8 or arr == -1
+end
+
+local function get_lane_key(slot)
+	local arr = get_arrange_1p()
+	if valid_num(arr) and arr == 1 then
+		return 8 - slot
+	end
+	if valid_num(arr) and (arr == 0 or arr == 4 or arr == 5 or arr == 6 or arr == 7 or arr == 9) then
+		return get_blank_lane_key(slot)
+	end
+
+	local raw = {}
+	local has0, has7, valid_cnt = false, false, 0
+	for s = 1, 7 do
+		local v = main_state.number(449 + s)
+		if valid_num(v) and v >= 0 and v <= 7 then
+			raw[s] = v
+			valid_cnt = valid_cnt + 1
+			if v == 0 then has0 = true end
+			if v == 7 then has7 = true end
+		end
+	end
+
+	if valid_cnt == 0 then
+		return get_blank_lane_key(slot)
+	end
+
+	local norm = {}
+	local seen = {}
+	local norm_cnt, norm_sum = 0, 0
+	for s = 1, 7 do
+		local v = raw[s]
+		if v ~= nil then
+			local k
+			if has0 and not has7 then
+				k = v + 1
+			elseif v == 0 then
+				k = 1
+			elseif v >= 1 and v <= 7 then
+				k = v
+			end
+			if k and k >= 1 and k <= 7 then
+				norm[s] = k
+				if not seen[k] then
+					seen[k] = true
+					norm_cnt = norm_cnt + 1
+					norm_sum = norm_sum + k
+				end
+			end
+		end
+	end
+
+	if norm_cnt < 6 then
+		return get_blank_lane_key(slot)
+	end
+
+	if norm[slot] == nil and norm_cnt == 6 then
+		local missing = 28 - norm_sum
+		if missing >= 1 and missing <= 7 and not seen[missing] then
+			return missing
+		end
+	end
+
+	if norm[slot] ~= nil then
+		return norm[slot]
+	end
+	return get_blank_lane_key(slot)
+end
+
+local function ybr(y_td, h)
+	return 1080 - y_td - h
+end
+
+local function main()
+	local skin = {}
+	for k, v in pairs(header) do
+		skin[k] = v
+	end
+
+	-- 終了時フェード時間 (暗転フェードアウト: OFF / 200 / 350 / 500 / 750 / 1000 / 1500 ms)
+	local fadeout_table = {
+		[950] = 0,
+		[951] = 200,
+		[952] = 350,
+		[953] = 500,
+		[954] = 750,
+		[955] = 1000,
+		[956] = 1500,
+	}
+	local fadeout_ms = fadeout_table[skin_config.option["Fadeout Duration"]]
+	if fadeout_ms == nil then fadeout_ms = 500 end
+	skin.fadeout = fadeout_ms
+
+	-- UI背景透過度 (0%〜100% / 10%刻み): パネル背景のみ段階透過し、枠線・見出し・文字は鮮明に維持
+	local ui_bg_trans_pct = 0
+	do
+		local opt = skin_config.option["UI Background Transparency"]
+		if type(opt) == "number" and opt >= 980 and opt <= 990 then
+			ui_bg_trans_pct = (opt - 980) * 10
+		end
+	end
+	local ui_bg_alpha = math.floor(255 * (100 - ui_bg_trans_pct) / 100 + 0.5)
+
+	-- IR詳細パネル開閉 (WMII準拠: 開/閉それぞれの固定 act + 単一 input_handler で制御)
+	Expand_op = 2
+	local act_ir_open  = function() Expand_op = 1 end
+	local act_ir_close = function() Expand_op = 2 end
+	-- ゲージ推移グラフ拡大トグル (E1[START] / キーボード2 で切替)
+	Gauge_expand = false
+
+	-- UIテーマ切替 (940: LMN(デフォルト) / 941: ORG / 942: AMZ / 943: SUN)
+	local theme_prefix_table = {
+		[940] = "",
+		[941] = "themes/classic/",
+		[942] = "themes/amazon/",
+		[943] = "themes/sun/",
+	}
+	local bg_clear_path_table = {
+		[940] = "bg/clear/*.png",
+		[941] = "bg/clear_classic/*.png",
+		[942] = "bg/clear_amazon/*.png",
+		[943] = "bg/clear_sun/*.png",
+	}
+	-- 多言語切替 (920: English [Default] / 921: 日本語 / 922: 简体中文 / 923: 繁體中文 / 924: 한국어)
+	local lang_prefix_table = {
+		[920] = "lang/en/",
+		[921] = "lang/ja/",
+		[922] = "lang/zh_cn/",
+		[923] = "lang/zh_tw/",
+		[924] = "lang/ko/",
+	}
+	local lang_prefix = lang_prefix_table[skin_config.option["Language"]] or "lang/en/"
+
+	local ui_theme_opt   = skin_config.option["UI Theme"]
+	local bg_clear_path  = bg_clear_path_table[ui_theme_opt] or "bg/clear/*.png"
+	local is_classic     = (ui_theme_opt == 941)
+	local is_amazon      = (ui_theme_opt == 942)
+	local is_sun         = (ui_theme_opt == 943)
+	local use_hidpi_digits = is_classic or is_amazon or is_sun
+	local use_rate_tiers   = (skin_config.option["Score Rate Color"] ~= 931)
+	local theme_prefix   = theme_prefix_table[ui_theme_opt] or ""
+	local ranks_prefix = is_classic and "themes/classic/" or (is_amazon and "themes/amazon/" or (is_sun and "themes/sun/" or ""))
+	local ui_prefix    = is_classic and "themes/classic/" or (is_amazon and "themes/amazon/" or (is_sun and "themes/sun/" or ""))
+	local ir_prefix    = is_classic and "themes/classic/" or ""
+
+	-- 初代(PLUS)は漆黒ステージ＋黄色帯のダークUIのため、文字色も専用高コントラスト配色へ自動切替
+	local c_player_r,  c_player_g,  c_player_b  = 24,  38,  78
+	local c_title_r,   c_title_g,   c_title_b   = 22,  34,  68
+	local c_artist_r,  c_artist_g,  c_artist_b  = 82,  102, 136
+	local c_target_r,  c_target_g,  c_target_b  = 38,  74,  134
+	local c_irhdr_r,   c_irhdr_g,   c_irhdr_b   = 36,  74,  138
+	local c_irname_r,  c_irname_g,  c_irname_b  = 26,  42,  82
+	local c_iryou_r,   c_iryou_g,   c_iryou_b   = 6,   118, 128
+	local player_outline = "FFFFFFCC"
+	if is_classic then
+		c_player_r,  c_player_g,  c_player_b  = 255, 246, 186
+		c_title_r,   c_title_g,   c_title_b   = 252, 250, 240
+		c_artist_r,  c_artist_g,  c_artist_b  = 196, 204, 224
+		c_target_r,  c_target_g,  c_target_b  = 250, 226, 96
+		c_irhdr_r,   c_irhdr_g,   c_irhdr_b   = 246, 248, 255
+		c_irname_r,  c_irname_g,  c_irname_b  = 240, 244, 255
+		c_iryou_r,   c_iryou_g,   c_iryou_b   = 96,  244, 255
+		player_outline = "000000CC"
+	end
+
+	skin.source = {
+		{id = "bg_clear",        path = bg_clear_path},
+		{id = "bg_clear_aaa",    path = "bg/clear_aaa/*.png"},
+		{id = "bg_clear_aa",     path = "bg/clear_aa/*.png"},
+		{id = "bg_clear_a",      path = "bg/clear_a/*.png"},
+		{id = "bg_fail",         path = "bg/fail/*.png"},
+		{id = "bg_player",       path = "bg/player/*.png"},
+		{id = "res_layout",         path = theme_prefix .. "res_layout.png"},
+		{id = "res_layout_fail",    path = theme_prefix .. "res_layout_fail.png"},
+		{id = "res_layout_fg",      path = theme_prefix .. "res_layout_fg.png"},
+		{id = "res_layout_fail_fg", path = theme_prefix .. "res_layout_fail_fg.png"},
+		{id = "res_ranks",       path = ranks_prefix .. "res_ranks.png"},
+		{id = "res_ui",          path = ui_prefix .. "res_ui.png"},
+		{id = "res_ir_panel",    path = ir_prefix .. "res_ir_panel.png"},
+		{id = "res_rate_tiers",  path = "res_rate_tiers.png"},
+		{id = "res_lang",        path = lang_prefix .. "res_lang.png"},
+		{id = "res_dan_badges",  path = "res_dan_badges.png"},
+		{id = "res_gauge_zoom",  path = "res_gauge_zoom.png"},
+		{id = "res_anim",        path = "res_anim.png"},
+	}
+
+	skin.font = {
+		{id = "bni_bold", path = "neon_black.ttf"},
+	}
+
+	skin.image = {
+		{id = "bg_clear_img",     src = "bg_clear",        x = 0, y = 0, w = -1,   h = -1},
+		{id = "bg_clear_aaa_img", src = "bg_clear_aaa",    x = 0, y = 0, w = -1,   h = -1},
+		{id = "bg_clear_aa_img",  src = "bg_clear_aa",     x = 0, y = 0, w = -1,   h = -1},
+		{id = "bg_clear_a_img",   src = "bg_clear_a",      x = 0, y = 0, w = -1,   h = -1},
+		{id = "bg_fail_img",      src = "bg_fail",         x = 0, y = 0, w = -1,   h = -1},
+		{id = "player_bg_default",      src = "res_ui",    x = 840,  y = 1350, w = 414, h = 136},
+		{id = "player_bg_default_fail", src = "res_ui",    x = 1270, y = 1350, w = 414, h = 136},
+		{id = "bg_player_img",          src = "bg_player", x = 0,    y = 0,    w = -1,  h = -1},
+		{id = "res_frame",         src = "res_layout",         x = 0, y = 0, w = 1920, h = 1080},
+		{id = "res_frame_fail",    src = "res_layout_fail",    x = 0, y = 0, w = 1920, h = 1080},
+		{id = "res_frame_fg",      src = "res_layout_fg",      x = 0, y = 0, w = 1920, h = 1080},
+		{id = "res_frame_fail_fg", src = "res_layout_fail_fg", x = 0, y = 0, w = 1920, h = 1080},
+
+		-- プリズム特大 DJ LEVEL (580x190)
+		{id = "rank_big_aaa", src = "res_ranks", x = 10,  y = 10,  w = 580, h = 190},
+		{id = "rank_big_aa",  src = "res_ranks", x = 600, y = 10,  w = 580, h = 190},
+		{id = "rank_big_a",   src = "res_ranks", x = 10,  y = 206, w = 580, h = 190},
+		{id = "rank_big_b",   src = "res_ranks", x = 600, y = 206, w = 580, h = 190},
+		{id = "rank_big_c",   src = "res_ranks", x = 10,  y = 402, w = 580, h = 190},
+		{id = "rank_big_d",   src = "res_ranks", x = 600, y = 402, w = 580, h = 190},
+		{id = "rank_big_e",   src = "res_ranks", x = 10,  y = 598, w = 580, h = 190},
+		{id = "rank_big_f",   src = "res_ranks", x = 600, y = 598, w = 580, h = 190},
+
+		-- 小型 DJ LEVEL (白カード用高コントラスト 92x30)
+		{id = "rank_sm_max", src = "res_ranks", x = 1210, y = 10 + 34*0, w = 92, h = 30},
+		{id = "rank_sm_aaa", src = "res_ranks", x = 1210, y = 10 + 34*1, w = 92, h = 30},
+		{id = "rank_sm_aa",  src = "res_ranks", x = 1210, y = 10 + 34*2, w = 92, h = 30},
+		{id = "rank_sm_a",   src = "res_ranks", x = 1210, y = 10 + 34*3, w = 92, h = 30},
+		{id = "rank_sm_b",   src = "res_ranks", x = 1210, y = 10 + 34*4, w = 92, h = 30},
+		{id = "rank_sm_c",   src = "res_ranks", x = 1210, y = 10 + 34*5, w = 92, h = 30},
+		{id = "rank_sm_d",   src = "res_ranks", x = 1210, y = 10 + 34*6, w = 92, h = 30},
+		{id = "rank_sm_e",   src = "res_ranks", x = 1210, y = 10 + 34*7, w = 92, h = 30},
+		{id = "rank_sm_f",   src = "res_ranks", x = 1210, y = 10 + 34*8, w = 92, h = 30},
+
+		-- クリアゲージバナー & クリアランプピル
+		{id = "clear_banner_now", src = "res_ranks", x = 10,   y = 810, w = 604, h = 858, divy = 11, len = 11, ref = 370},
+		{id = "clear_pill_best",  src = "res_ranks", x = 1210, y = 340, w = 148, h = 264, divy = 11, len = 11, ref = 371},
+		{id = "clear_pill_now",   src = "res_ranks", x = 1210, y = 340, w = 148, h = 264, divy = 11, len = 11, ref = 370},
+
+		-- NEW RECORD! リボン / NEW! ピル / 矢印 / MISS更新ハイライト
+		{id = "badge_new_record", src = "res_ranks", x = 640, y = 810,  w = 864, h = 30},
+		{id = "badge_rank_new",   src = "res_ranks", x = 640, y = 854,  w = 112, h = 26},
+		{id = "ico_arrow_r",      src = "res_ranks", x = 768, y = 860,  w = 14,  h = 14},
+		{id = "miss_hi_box",      src = "res_ui",    x = 10,  y = 1024, w = 124, h = 42},
+		{id = "miss_hi_badge",    src = "res_ui",    x = 146, y = 1033, w = 96,  h = 24},
+
+		-- 記号
+		{id = "sym_dot_dark",  src = "res_ui", x = 10,  y = 900,  w = 18, h = 48},
+		{id = "sym_apos_dark",  src = "res_ui", x = 310, y = 900,  w = 18, h = 48},
+		{id = "chart_info_sep", src = "res_ui", x = 340, y = 900,  w = 6,  h = 32},
+		{id = "sym_pct_dark",  src = "res_ui", x = 36,  y = 900,  w = 38, h = 48},
+		{id = "sym_colon",        src = "res_ui", x = 84,  y = 900,  w = 20, h = 48},
+		{id = "sym_dot_player",   src = "res_ui", x = 200, y = 1484, w = 18, h = 48},
+		{id = "sym_colon_player", src = "res_ui", x = 230, y = 1484, w = 20, h = 48},
+		{id = "ico_arrow_player", src = "res_ui", x = 264, y = 1494, w = 24, h = 24},
+		{id = "sym_pzero",     src = "res_ui", x = 114, y = 900,  w = 58, h = 48},
+		{id = "sym_dot_prism", src = "res_ui", x = 184, y = 900,  w = 18, h = 48},
+		{id = "sym_pct_prism", src = "res_ui", x = 210, y = 900,  w = 38, h = 48},
+		{id = "sym_pct_gold",  src = "res_ui", x = 258, y = 900,  w = 38, h = 48},
+		{id = "sym_dot_fail",  src = "res_ui", x = 10,  y = 1484, w = 18, h = 48},
+		{id = "sym_pct_fail",  src = "res_ui", x = 36,  y = 1484, w = 38, h = 48},
+		{id = "sym_dot_rate",      src = "res_ui", x = use_hidpi_digits and 1220 or 184, y = use_hidpi_digits and 1620 or 900,  w = use_hidpi_digits and 40 or 18, h = use_hidpi_digits and 160 or 48},
+		{id = "sym_pct_rate",      src = "res_ui", x = use_hidpi_digits and 1280 or 210, y = use_hidpi_digits and 1620 or 900,  w = use_hidpi_digits and 92 or 38, h = use_hidpi_digits and 116 or 48},
+		{id = "sym_dot_rate_fail", src = "res_ui", x = use_hidpi_digits and 1220 or 10,  y = use_hidpi_digits and 1800 or 1484, w = use_hidpi_digits and 40 or 18, h = use_hidpi_digits and 160 or 48},
+		{id = "sym_pct_rate_fail", src = "res_ui", x = use_hidpi_digits and 1280 or 36,  y = use_hidpi_digits and 1800 or 1484, w = use_hidpi_digits and 92 or 38, h = use_hidpi_digits and 116 or 48},
+
+		-- SCORE RATE サイド丸矢印メダリオン
+		{id = "rate_arrow_up",     src = "res_ui", x = 840,  y = 970, w = 100, h = 100},
+		{id = "rate_arrow_flat_l", src = "res_ui", x = 950,  y = 970, w = 100, h = 100},
+		{id = "rate_arrow_flat_r", src = "res_ui", x = 1060, y = 970, w = 100, h = 100},
+		{id = "rate_arrow_fail_l", src = "res_ui", x = 1170, y = 970, w = 100, h = 100},
+		{id = "rate_arrow_fail_r", src = "res_ui", x = 1280, y = 970, w = 100, h = 100},
+
+		-- MYBEST レート乖離用ラベル・符号・記号
+		{id = "lbl_mybest",   src = "res_ui", x = 840,  y = 1100, w = 118, h = 36},
+		{id = "rd_sign_pos",  src = "res_ui", x = 970,  y = 1100, w = 28,  h = 48},
+		{id = "rd_sign_neg",  src = "res_ui", x = 1002, y = 1100, w = 28,  h = 48},
+		{id = "rd_sign_zero", src = "res_ui", x = 1034, y = 1100, w = 28,  h = 48},
+		{id = "rd_dot_pos",   src = "res_ui", x = 1070, y = 1100, w = 18,  h = 48},
+		{id = "rd_dot_neg",   src = "res_ui", x = 1092, y = 1100, w = 18,  h = 48},
+		{id = "rd_dot_zero",  src = "res_ui", x = 1114, y = 1100, w = 18,  h = 48},
+		{id = "rd_pct_pos",   src = "res_ui", x = 1140, y = 1100, w = 38,  h = 48},
+		{id = "rd_pct_neg",   src = "res_ui", x = 1182, y = 1100, w = 38,  h = 48},
+		{id = "rd_pct_zero",  src = "res_ui", x = 1224, y = 1100, w = 38,  h = 48},
+
+		-- 配置オプション / ゲージ種別 / 難易度帯
+		{id = "opt_gauge_type", src = "res_ui", x = 1060, y = 132, w = 168, h = 156, divy = 6,  len = 6,  ref = 40},
+		{id = "diff_other",     src = "res_ui", x = 1250, y = 132 + 32*0, w = 404, h = 32},
+		{id = "diff_beginner",  src = "res_ui", x = 1250, y = 132 + 32*1, w = 404, h = 32},
+		{id = "diff_normal",    src = "res_ui", x = 1250, y = 132 + 32*2, w = 404, h = 32},
+		{id = "diff_hyper",     src = "res_ui", x = 1250, y = 132 + 32*3, w = 404, h = 32},
+		{id = "diff_another",   src = "res_ui", x = 1250, y = 132 + 32*4, w = 404, h = 32},
+		{id = "diff_insane",    src = "res_ui", x = 1250, y = 132 + 32*5, w = 404, h = 32},
+
+		-- IR RANKING 横長カード(80%高)＆詳細ポップアップ用アセット (res_ir_panel.png)
+		{id = "ir_panel_bg",      src = "res_ir_panel", x = 10,   y = 10,  w = 860, h = 644},
+		{id = "ir_panel_bg_fail", src = "res_ir_panel", x = 900,  y = 10,  w = 860, h = 644},
+		{id = "ir_row_gold",      src = "res_ir_panel", x = 10,   y = 680 + 54*0, w = 800, h = 46},
+		{id = "ir_row_silver",    src = "res_ir_panel", x = 10,   y = 680 + 54*1, w = 800, h = 46},
+		{id = "ir_row_bronze",    src = "res_ir_panel", x = 10,   y = 680 + 54*2, w = 800, h = 46},
+		{id = "ir_row_you",       src = "res_ir_panel", x = 10,   y = 680 + 54*3, w = 800, h = 46},
+
+		-- 横長IR枠ボタン (開く/閉じるを相互排他ボタンとして分離: bmz-player のパネル状態推論と完全整合)
+		{id = "btn_ir_vis_open",      src = "res_ir_panel", x = 840, y = 680, w = 268, h = 38, act = act_ir_open},
+		{id = "btn_ir_vis_open_fail", src = "res_ir_panel", x = 840, y = 726, w = 268, h = 38, act = act_ir_open},
+		{id = "btn_ir_vis_close",     src = "res_ir_panel", x = 840, y = 772, w = 268, h = 38, act = act_ir_close},
+
+		-- 詳細パネル右上「✕ 閉じる」ボタン
+		{id = "btn_ir_panel_close",      src = "res_ir_panel", x = 840, y = 824, w = 118, h = 32, act = act_ir_close},
+		{id = "btn_ir_panel_close_fail", src = "res_ir_panel", x = 968, y = 824, w = 118, h = 32, act = act_ir_close},
+
+		-- 多言語UIアセット (フッター鍵盤ガイド / 決定ボタン / IRステータス＆ボタン文言 — res_lang.png)
+		{id = "footer_guide_clear",   src = "res_lang", x = 0,   y = 0,   w = 1240, h = 44},
+		{id = "footer_guide_fail",    src = "res_lang", x = 0,   y = 48,  w = 1240, h = 44},
+		{id = "footer_decide_text",   src = "res_lang", x = 0,   y = 96,  w = 460,  h = 44},
+		{id = "ir_stat_ok",           src = "res_lang", x = 0,   y = 148, w = 144,  h = 26},
+		{id = "ir_stat_sending",      src = "res_lang", x = 152, y = 148, w = 144,  h = 26},
+		{id = "ir_stat_fail",         src = "res_lang", x = 304, y = 148, w = 144,  h = 26},
+		{id = "ir_stat_offline",      src = "res_lang", x = 456, y = 148, w = 144,  h = 26},
+		{id = "ir_mini_sending",      src = "res_lang", x = 0,   y = 184, w = 156,  h = 30},
+		{id = "ir_mini_fail",         src = "res_lang", x = 164, y = 184, w = 156,  h = 30},
+		{id = "ir_mini_offline",      src = "res_lang", x = 328, y = 184, w = 156,  h = 30},
+		{id = "lbl_ir_open",          src = "res_lang", x = 0,   y = 224, w = 268,  h = 38},
+		{id = "lbl_ir_close",         src = "res_lang", x = 276, y = 224, w = 268,  h = 38},
+		{id = "lbl_ir_panel_close",   src = "res_lang", x = 552, y = 224, w = 118,  h = 32},
+		{id = "lbl_ir_offline_light", src = "res_lang", x = 0,   y = 272, w = 480,  h = 110},
+		{id = "lbl_ir_offline_dark",  src = "res_lang", x = 490, y = 272, w = 480,  h = 110},
+		{id = "ir_offline_card", src = "res_ir_panel", x = 840,  y = 930,        w = 480, h = 110},
+		{id = "ir_slash",        src = "res_ir_panel", x = 1350, y = 930,        w = 24,  h = 36},
+
+		-- 小ランク (BEST用別ID: BESTとNOWが同ランク時にbeatorajaでdraw条件が衝突しないよう分離)
+		{id = "rank_sm_best_aaa", src = "res_ranks", x = 1210, y = 10 + 34*1, w = 92, h = 30},
+		{id = "rank_sm_best_aa",  src = "res_ranks", x = 1210, y = 10 + 34*2, w = 92, h = 30},
+		{id = "rank_sm_best_a",   src = "res_ranks", x = 1210, y = 10 + 34*3, w = 92, h = 30},
+		{id = "rank_sm_best_b",   src = "res_ranks", x = 1210, y = 10 + 34*4, w = 92, h = 30},
+		{id = "rank_sm_best_c",   src = "res_ranks", x = 1210, y = 10 + 34*5, w = 92, h = 30},
+		{id = "rank_sm_best_d",   src = "res_ranks", x = 1210, y = 10 + 34*6, w = 92, h = 30},
+		{id = "rank_sm_best_e",   src = "res_ranks", x = 1210, y = 10 + 34*7, w = 92, h = 30},
+		{id = "rank_sm_best_f",   src = "res_ranks", x = 1210, y = 10 + 34*8, w = 92, h = 30},
+
+		-- CLEAR / FAILED 演出アニメーション用アセット (res_anim.png)
+		{id = "anim_clear_band", src = "res_anim", x = 0,    y = 0,    w = 1920, h = 260},
+		{id = "anim_fail_band",  src = "res_anim", x = 0,    y = 270,  w = 1920, h = 240},
+		{id = "anim_clear_logo", src = "res_anim", x = 0,    y = 520,  w = 1100, h = 300},
+		{id = "anim_clear_glow", src = "res_anim", x = 0,    y = 830,  w = 1100, h = 300},
+		{id = "anim_fail_logo",  src = "res_anim", x = 0,    y = 1140, w = 1100, h = 300},
+		{id = "anim_fail_glow",  src = "res_anim", x = 0,    y = 1450, w = 1100, h = 300},
+		{id = "anim_clear_rays", src = "res_anim", x = 1120, y = 520,  w = 760,  h = 760},
+		{id = "anim_clear_ring", src = "res_anim", x = 1120, y = 1290, w = 600,  h = 600},
+		{id = "anim_star_gold",  src = "res_anim", x = 1730, y = 1290, w = 120,  h = 120},
+		{id = "anim_star_cyan",  src = "res_anim", x = 1860, y = 1290, w = 120,  h = 120},
+		{id = "anim_star_pink",  src = "res_anim", x = 1730, y = 1420, w = 120,  h = 120},
+		{id = "anim_star_white", src = "res_anim", x = 1860, y = 1420, w = 120,  h = 120},
+		{id = "anim_shard_red",  src = "res_anim", x = 1730, y = 1550, w = 90,   h = 90},
+		{id = "anim_shard_blue", src = "res_anim", x = 1830, y = 1550, w = 90,   h = 90},
+		{id = "anim_fail_slash", src = "res_anim", x = 0,    y = 1760, w = 960,  h = 180},
+		{id = "anim_white_px",   src = "res_anim", x = 980,  y = 1760, w = 64,   h = 64},
+		{id = "anim_gold_px",    src = "res_anim", x = 1060, y = 1760, w = 64,   h = 64},
+		{id = "anim_crimson_px", src = "res_anim", x = 1140, y = 1760, w = 64,   h = 64},
+	}
+
+	-- PLAYER枠右上 段位バナー (通常段位 / 発狂段位 / Satellite(sl) / Stella(st) — 複数選択時は右詰めで自動整列)
+	local dan_normal_map = {
+		[901] = 0, [902] = 1, [903] = 2, [904] = 3, [905] = 4,
+		[906] = 5, [907] = 6, [908] = 7, [909] = 8, [910] = 9,
+	}
+	local dan_insane_map = {
+		[963] = 0, [964] = 1, [965] = 2, [966] = 3, [967] = 4, [968] = 5,
+		[969] = 6, [970] = 7, [971] = 8, [972] = 9, [973] = 10, [974] = 11,
+	}
+	local dan_sl_map = {
+		[913] = 0, [914] = 1, [915] = 2, [916] = 3, [917] = 4, [918] = 5, [919] = 6,
+		[925] = 7, [926] = 8, [927] = 9, [928] = 10, [929] = 11, [932] = 12,
+	}
+	local dan_st_map = {
+		[934] = 0, [935] = 1, [936] = 2, [937] = 3, [938] = 4, [939] = 5,
+		[944] = 6, [945] = 7, [946] = 8, [947] = 9, [948] = 10, [949] = 11, [957] = 12,
+	}
+	local active_dan_badges = {}
+	local function add_active_dan(id, row_idx, map, opt_key)
+		local col_idx = map[skin_config.option[opt_key]]
+		if col_idx ~= nil then
+			table.insert(skin.image, {
+				id = id, src = "res_dan_badges",
+				x = 8 + col_idx * 148, y = 8 + row_idx * 60, w = 140, h = 52,
+			})
+			table.insert(active_dan_badges, id)
+		end
+	end
+	add_active_dan("dan_badge_normal", 0, dan_normal_map, "Dan Badge (Normal)")
+	add_active_dan("dan_badge_insane", 1, dan_insane_map, "Dan Badge (Insane)")
+	add_active_dan("dan_badge_sl",     2, dan_sl_map,     "Dan Badge (Satellite)")
+	add_active_dan("dan_badge_st",     3, dan_st_map,     "Dan Badge (Stella)")
+
+	-- ゲージ推移拡大オーバーレイ枠 (テーマ別 4行 x CLEAR/FAIL 2列)
+	local gz_row = is_classic and 1 or (is_amazon and 2 or (is_sun and 3 or 0))
+	local gz_y   = 4 + gz_row * 324
+	table.insert(skin.image, {id = "gauge_zoom_frame",      src = "res_gauge_zoom", x = 4,   y = gz_y, w = 584, h = 322})
+	table.insert(skin.image, {id = "gauge_zoom_frame_fail", src = "res_gauge_zoom", x = 592, y = gz_y, w = 584, h = 322})
+
+	-- SCORE RATE 段階色分け用シンボル (. / %) — 全テーマ共通 2倍解像度スプライト (res_rate_tiers.png)
+	if use_rate_tiers then
+		for t_idx = 1, 6 do
+			local ry = 10 + (t_idx - 1) * 180
+			table.insert(skin.image, {id = "sym_dot_rt_" .. t_idx, src = "res_rate_tiers", x = 1220, y = ry, w = 40, h = 160})
+			table.insert(skin.image, {id = "sym_pct_rt_" .. t_idx, src = "res_rate_tiers", x = 1280, y = ry, w = 92, h = 116})
+		end
+		local ry_f = 10 + 6 * 180
+		table.insert(skin.image, {id = "sym_dot_rt_fail", src = "res_rate_tiers", x = 1220, y = ry_f, w = 40, h = 160})
+		table.insert(skin.image, {id = "sym_pct_rt_fail", src = "res_rate_tiers", x = 1280, y = ry_f, w = 92, h = 116})
+	end
+
+	-- ランダムレーン 鍵盤タイル画像 (Tile0=透過 / Tile1..7=番号付き鍵盤 / Tile8..9=下地白青)
+	table.insert(skin.image, {id = "lane_base_white", src = "res_ui", x = 10 + 48 * 8, y = 960, w = 48, h = 52})
+	table.insert(skin.image, {id = "lane_base_blue",  src = "res_ui", x = 10 + 48 * 9, y = 960, w = 48, h = 52})
+	local lane_tile_ids = {}
+	for k = 0, 7 do
+		local tid = "lane_tile_" .. k
+		table.insert(skin.image, {
+			id = tid, src = "res_ui", x = 10 + 48 * k, y = 960, w = 48, h = 52,
+		})
+		table.insert(lane_tile_ids, tid)
+	end
+	-- 配置オプションバッジ (imageset 化して beatoraja 0.9.0 / bmz-player 両方で確実に ref=42 反映)
+	local opt_arrange_ids = {}
+	for k = 0, 9 do
+		local oid = "opt_arrange_tile_" .. k
+		table.insert(skin.image, {
+			id = oid, src = "res_ui", x = 840, y = 132 + 38 * k, w = 196, h = 38,
+		})
+		table.insert(opt_arrange_ids, oid)
+	end
+
+	-- クリアゲージバナー 11種個別切り出し (リザルト上でのゲージタイプ ref=40 切替連動用)
+	for k = 0, 10 do
+		table.insert(skin.image, {
+			id = "cb_row_" .. k, src = "res_ranks",
+			x = 10, y = 810 + 78 * k, w = 604, h = 78,
+		})
+	end
+
+	-- IR 詳細パネル各行のクリアランプバー (1..10)
+	for i = 1, 10 do
+		table.insert(skin.image, {
+			id = "ir_lamp_" .. i, src = "res_ir_panel",
+			x = 1500, y = 680, w = 12, h = 396, divy = 11, len = 11, ref = 389 + i,
+		})
+	end
+
+	skin.imageset = {
+		{id = "opt_arrange_1p", images = opt_arrange_ids, ref = 42},
+		-- ゲージタイプ切替 (ref=40: 0:ASSISTED EASY, 1:EASY, 2:NORMAL, 3:HARD, 4:EX-HARD, 5:HAZARD, 6..8:段位) 連動バナー
+		-- 帯1 (0.1%..59.9%: HARD/EX-HARD/HAZARDのみクリア、それ以外はFAILED)
+		{id = "cb_set_b1_fc", ref = 40, images = {"cb_row_1","cb_row_1","cb_row_1","cb_row_6","cb_row_7","cb_row_8", "cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b1_pf", ref = 40, images = {"cb_row_1","cb_row_1","cb_row_1","cb_row_6","cb_row_7","cb_row_9", "cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b1_mx", ref = 40, images = {"cb_row_1","cb_row_1","cb_row_1","cb_row_6","cb_row_7","cb_row_10","cb_row_5","cb_row_6","cb_row_7"}},
+		-- 帯2 (60.0%..79.9%: ASSISTED EASYもクリア、EASY/NORMALはFAILED)
+		{id = "cb_set_b2_fc", ref = 40, images = {"cb_row_3","cb_row_1","cb_row_1","cb_row_6","cb_row_7","cb_row_8", "cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b2_pf", ref = 40, images = {"cb_row_3","cb_row_1","cb_row_1","cb_row_6","cb_row_7","cb_row_9", "cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b2_mx", ref = 40, images = {"cb_row_3","cb_row_1","cb_row_1","cb_row_6","cb_row_7","cb_row_10","cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b2_as", ref = 40, images = {"cb_row_2","cb_row_1","cb_row_1","cb_row_6","cb_row_7","cb_row_8", "cb_row_5","cb_row_6","cb_row_7"}},
+		-- 帯3 (80.0%..100.0%: 全ゲージタイプでクリア)
+		{id = "cb_set_b3_fc", ref = 40, images = {"cb_row_3","cb_row_4","cb_row_5","cb_row_6","cb_row_7","cb_row_8", "cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b3_pf", ref = 40, images = {"cb_row_3","cb_row_4","cb_row_5","cb_row_6","cb_row_7","cb_row_9", "cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b3_mx", ref = 40, images = {"cb_row_3","cb_row_4","cb_row_5","cb_row_6","cb_row_7","cb_row_10","cb_row_5","cb_row_6","cb_row_7"}},
+		{id = "cb_set_b3_as", ref = 40, images = {"cb_row_2","cb_row_4","cb_row_5","cb_row_6","cb_row_7","cb_row_8", "cb_row_5","cb_row_6","cb_row_7"}},
+	}
+	-- beatoraja / LR2oraja ネイティブ ランダムレーン (WMII と同等の imageset ref=450..456)
+	for slot = 1, 7 do
+		table.insert(skin.imageset, {
+			id = "lane_set_" .. slot,
+			images = lane_tile_ids,
+			ref = 449 + slot,
+		})
+	end
+
+	skin.value = {
+		-- 特大 EX SCORE (初代・AMAZON・SUNは専用2倍解像度スプライト / 現行は標準プリズム)
+		{id = "val_ex_big",      src = "res_ui", x = 10, y = use_hidpi_digits and 1990 or 10,   w = use_hidpi_digits and 1650 or 792, h = use_hidpi_digits and 238 or 112, divx = 11, digit = 5, align = 2, value = get_cur_ex},
+		{id = "val_ex_big_fail", src = "res_ui", x = 10, y = use_hidpi_digits and 2240 or 1210, w = use_hidpi_digits and 1650 or 792, h = use_hidpi_digits and 238 or 112, divx = 11, digit = 5, align = 2, value = get_cur_ex},
+
+		-- RATING風 SCORE RATE (初代・AMAZON・SUNは専用2倍解像度スプライト / 現行は標準プリズム)
+		{id = "val_rate_i",      src = "res_ui", x = 10, y = use_hidpi_digits and 1620 or 132,  w = use_hidpi_digits and 1188 or 484, h = use_hidpi_digits and 168 or 66, divx = 11, digit = 3, align = 0, value = function()
+			return math.floor(get_score_rate_x100() / 100)
+		end},
+		{id = "val_rate_d",      src = "res_ui", x = 10, y = use_hidpi_digits and 1620 or 602,  w = use_hidpi_digits and 1080 or 440, h = use_hidpi_digits and 168 or 66, divx = 10, digit = 2, align = 1, padding = 1, value = function()
+			return get_score_rate_x100() % 100
+		end},
+		{id = "val_rate_i_fail", src = "res_ui", x = 10, y = use_hidpi_digits and 1800 or 1332, w = use_hidpi_digits and 1188 or 484, h = use_hidpi_digits and 168 or 66, divx = 11, digit = 3, align = 0, value = function()
+			return math.floor(get_score_rate_x100() / 100)
+		end},
+		{id = "val_rate_d_fail", src = "res_ui", x = 10, y = use_hidpi_digits and 1800 or 1408, w = use_hidpi_digits and 1080 or 440, h = use_hidpi_digits and 168 or 66, divx = 10, digit = 2, align = 1, padding = 1, value = function()
+			return get_score_rate_x100() % 100
+		end},
+
+		-- MYBEST SCORE RATE 乖離数値
+		{id = "val_rd_i1_pos",  src = "res_ui", x = 840,  y = 1160, w = 320, h = 48, divx = 10, digit = 1, align = 1, value = get_rate_diff_abs_int},
+		{id = "val_rd_i2_pos",  src = "res_ui", x = 1200, y = 1160, w = 352, h = 48, divx = 11, digit = 2, align = 1, value = get_rate_diff_abs_int},
+		{id = "val_rd_i3_pos",  src = "res_ui", x = 1200, y = 1160, w = 352, h = 48, divx = 11, digit = 3, align = 1, value = get_rate_diff_abs_int},
+		{id = "val_rd_d_pos",   src = "res_ui", x = 840,  y = 1160, w = 320, h = 48, divx = 10, digit = 2, align = 1, padding = 1, value = get_rate_diff_abs_dec},
+		{id = "val_rd_i1_neg",  src = "res_ui", x = 840,  y = 1220, w = 320, h = 48, divx = 10, digit = 1, align = 1, value = get_rate_diff_abs_int},
+		{id = "val_rd_i2_neg",  src = "res_ui", x = 1200, y = 1220, w = 352, h = 48, divx = 11, digit = 2, align = 1, value = get_rate_diff_abs_int},
+		{id = "val_rd_i3_neg",  src = "res_ui", x = 1200, y = 1220, w = 352, h = 48, divx = 11, digit = 3, align = 1, value = get_rate_diff_abs_int},
+		{id = "val_rd_d_neg",   src = "res_ui", x = 840,  y = 1220, w = 320, h = 48, divx = 10, digit = 2, align = 1, padding = 1, value = get_rate_diff_abs_dec},
+		{id = "val_rd_i1_zero", src = "res_ui", x = 840,  y = 1280, w = 320, h = 48, divx = 10, digit = 1, align = 1, value = function() return 0 end},
+		{id = "val_rd_d_zero",  src = "res_ui", x = 840,  y = 1280, w = 320, h = 48, divx = 10, digit = 2, align = 1, padding = 1, value = function() return 0 end},
+
+		-- ヘッダー上部ミニ SCORE RATE (白)
+		{id = "val_hdr_rate_i", src = "res_ui", x = 10, y = 434,  w = 352, h = 48, divx = 11, digit = 3, align = 0, value = function()
+			return math.floor(get_score_rate_x100() / 100)
+		end},
+		{id = "val_hdr_rate_d", src = "res_ui", x = 10, y = 1140, w = 320, h = 48, divx = 10, digit = 2, align = 1, padding = 1, value = function()
+			return get_score_rate_x100() % 100
+		end},
+
+		-- 白カード用数値
+		{id = "val_ex_best",     src = "res_ui", x = 10, y = 266, w = 352, h = 48, divx = 11, digit = 5, align = 0, value = function()
+			local b = get_best_ex()
+			return b >= 0 and b or 0
+		end},
+		{id = "val_ex_diff",     src = "res_ui", x = 10, y = 680, w = 384, h = 96, divx = 12, divy = 2, digit = 6, align = 0, value = get_ex_diff},
+
+		{id = "val_maxcombo",    src = "res_ui", x = 10, y = 210, w = 352, h = 48, divx = 11, digit = 5, align = 0, value = get_cur_combo},
+		{id = "val_totalnotes",  src = "res_ui", x = 10, y = 378, w = 352, h = 48, divx = 11, digit = 5, align = 1, value = get_total_notes},
+		{id = "val_cbreak",      src = "res_ui", x = 10, y = 322, w = 352, h = 48, divx = 11, digit = 4, align = 0, ref = 425},
+
+		{id = "val_miss_best",   src = "res_ui", x = 10, y = 378,  w = 352, h = 48, divx = 11, digit = 4, align = 0, value = function()
+			local b = get_best_miss()
+			return b >= 0 and b or 0
+		end},
+		{id = "val_miss_cur",      src = "res_ui", x = 10, y = 322,  w = 352, h = 48, divx = 11, digit = 4, align = 2, value = get_cur_miss},
+		{id = "val_miss_cur_same", src = "res_ui", x = 10, y = 378,  w = 352, h = 48, divx = 11, digit = 4, align = 2, value = get_cur_miss},
+		{id = "val_miss_cur_hi",   src = "res_ui", x = 10, y = 1080, w = 352, h = 48, divx = 11, digit = 4, align = 2, value = get_cur_miss},
+		{id = "val_miss_diff",   src = "res_ui", x = 10, y = 788,  w = 384, h = 96, divx = 12, divy = 2, digit = 5, align = 0, value = get_miss_diff},
+
+		{id = "val_target_sc",   src = "res_ui", x = 10, y = 266, w = 352, h = 48, divx = 11, digit = 5, align = 0, ref = 151},
+		{id = "val_target_diff", src = "res_ui", x = 10, y = 680, w = 384, h = 96, divx = 12, divy = 2, digit = 6, align = 0, ref = 153},
+
+		{id = "val_rank_diff",   src = "res_ui", x = 10, y = 680, w = 384, h = 96, divx = 12, divy = 2, digit = 6, align = 1, value = function()
+			local info = get_rank_diff_info()
+			return info and info.diff or 0
+		end},
+
+		-- IR RANKING 順位 / 参加人数 / クリア率
+		{id = "val_ir_myrank",    src = "res_ui", x = 10, y = 266, w = 352, h = 48, divx = 11, digit = 4, align = 0, ref = 179},
+		{id = "val_ir_total",     src = "res_ui", x = 10, y = 378, w = 352, h = 48, divx = 11, digit = 4, align = 1, ref = 180},
+		{id = "val_ir_clearrate", src = "res_ui", x = 10, y = 210, w = 352, h = 48, divx = 11, digit = 3, align = 0, ref = 227},
+
+		-- 濃紺 JUDGEMENT ボックス内 (各判定色連動サテン調数字: PGREAT=#0AF5E5)
+		{id = "val_pgreat", src = "res_ui", x = 840, y = 560 + 64*0, w = 440, h = 56, divx = 11, digit = 5, align = 0, ref = 110},
+		{id = "val_great",  src = "res_ui", x = 840, y = 560 + 64*1, w = 440, h = 56, divx = 11, digit = 5, align = 0, ref = 111},
+		{id = "val_good",   src = "res_ui", x = 840, y = 560 + 64*2, w = 440, h = 56, divx = 11, digit = 5, align = 0, ref = 112},
+		{id = "val_bad",    src = "res_ui", x = 840, y = 560 + 64*3, w = 440, h = 56, divx = 11, digit = 5, align = 0, ref = 113},
+		{id = "val_poor",   src = "res_ui", x = 840, y = 560 + 64*4, w = 440, h = 56, divx = 11, digit = 5, align = 0, ref = 114},
+		{id = "val_kpoor",  src = "res_ui", x = 840, y = 560 + 64*5, w = 440, h = 56, divx = 11, digit = 5, align = 0, value = get_empty_poor},
+
+		-- 青/赤パネル上 FAST / SLOW (白太字)
+		{id = "val_fast", src = "res_ui", x = 10, y = 434, w = 352, h = 48, divx = 11, digit = 4, align = 2, ref = 423},
+		{id = "val_slow", src = "res_ui", x = 10, y = 434, w = 352, h = 48, divx = 11, digit = 4, align = 2, ref = 424},
+
+		-- ゲージ % (ヘッダー用ゴールド / ゲージカード用青) / LEVEL (白) / 日時 (ネイビー)
+		{id = "val_gauge_hdr",  src = "res_ui", x = 10, y = 490, w = 352, h = 48, divx = 11, digit = 3, align = 0, ref = 107},
+		{id = "val_gauge_card", src = "res_ui", x = 10, y = 266, w = 352, h = 48, divx = 11, digit = 3, align = 0, ref = 107},
+		{id = "val_level",     src = "res_ui", x = 10, y = 434, w = 352, h = 48, divx = 11, digit = 2, align = 2, ref = 96},
+
+		{id = "val_year",  src = "res_ui", x = 10, y = 546, w = 320, h = 48, divx = 10, digit = 2, align = 0, padding = 1, value = function()
+			local y = main_state.number(21)
+			if valid_num(y) and y >= 0 then return y % 100 end
+			return 0
+		end},
+		{id = "val_month", src = "res_ui", x = 10, y = 546, w = 320, h = 48, divx = 10, digit = 2, align = 0, padding = 1, ref = 22},
+		{id = "val_day",   src = "res_ui", x = 10, y = 546, w = 320, h = 48, divx = 10, digit = 2, align = 0, padding = 1, ref = 23},
+		{id = "val_hour",  src = "res_ui", x = 10, y = 546, w = 320, h = 48, divx = 10, digit = 2, align = 0, padding = 1, ref = 24},
+		{id = "val_min",   src = "res_ui", x = 10, y = 546, w = 320, h = 48, divx = 10, digit = 2, align = 0, padding = 1, ref = 25},
+	}
+
+
+	-- SCORE RATE 段階色分け用数値 (整数部3桁 / 小数部2桁) — 全テーマ共通 2倍解像度 (FAILED時はシルバー固定)
+	if use_rate_tiers then
+		local fn_rate_i = function() return math.floor(get_score_rate_x100() / 100) end
+		local fn_rate_d = function() return get_score_rate_x100() % 100 end
+		for t_idx = 1, 6 do
+			local ry = 10 + (t_idx - 1) * 180
+			table.insert(skin.value, {id = "val_rt_i_" .. t_idx, src = "res_rate_tiers", x = 10, y = ry, w = 1188, h = 168, divx = 11, digit = 3, align = 0, value = fn_rate_i})
+			table.insert(skin.value, {id = "val_rt_d_" .. t_idx, src = "res_rate_tiers", x = 10, y = ry, w = 1080, h = 168, divx = 10, digit = 2, align = 1, padding = 1, value = fn_rate_d})
+		end
+		local ry_f = 10 + 6 * 180
+		table.insert(skin.value, {id = "val_rt_i_fail", src = "res_rate_tiers", x = 10, y = ry_f, w = 1188, h = 168, divx = 11, digit = 3, align = 0, value = fn_rate_i})
+		table.insert(skin.value, {id = "val_rt_d_fail", src = "res_rate_tiers", x = 10, y = ry_f, w = 1080, h = 168, divx = 10, digit = 2, align = 1, padding = 1, value = fn_rate_d})
+	end
+
+	-- ランダムレーン 7 鍵盤タイル (bmz-player 用)
+	for slot = 1, 7 do
+		local s = slot
+		table.insert(skin.value, {
+			id = "val_lane_" .. s,
+			src = "res_ui", x = 10, y = 960, w = 480, h = 52,
+			divx = 10, digit = 1, align = 1,
+			value = function() return get_lane_key(s) end,
+		})
+	end
+
+	-- IR 詳細パネル 1..10 行 (順位 / DJ LEVEL / EX SCORE / 差分)
+	for i = 1, 10 do
+		local idx = i
+		table.insert(skin.value, {id = "ir_rk_" .. idx, src = "res_ui", x = 10, y = 378, w = 352, h = 48, divx = 11, digit = 4, align = 0, ref = 389 + idx})
+		table.insert(skin.value, {
+			id = "ir_lvl_" .. idx,
+			src = "res_ir_panel", x = 840, y = 880, w = 560, h = 26,
+			divx = 10, digit = 1, align = 1,
+			value = function() return get_ir_row_rank(idx) end,
+		})
+		table.insert(skin.value, {id = "ir_sc_" .. idx, src = "res_ui", x = 10, y = 210, w = 352, h = 48, divx = 11, digit = 5, align = 0, ref = 379 + idx})
+		table.insert(skin.value, {
+			id = "ir_df_" .. idx, src = "res_ui", x = 10, y = 680, w = 384, h = 96, divx = 12, divy = 2, digit = 6, align = 0,
+			value = function()
+				local row_sc = main_state.number(379 + idx)
+				if valid_num(row_sc) and row_sc >= 0 then
+					return get_cur_ex() - row_sc
+				end
+				return 0
+			end,
+		})
+	end
+
+	skin.text = {
+		{id = "txt_player", font = "bni_bold", size = 28, align = 0, overflow = 1, ref = 2, outlineColor = player_outline, outlineWidth = 2},
+		{id = "txt_date",   font = "bni_bold", size = 22, align = 0, overflow = 1, value = get_date_text, outlineColor = player_outline, outlineWidth = 2},
+		{id = "txt_total",     font = "bni_bold", size = 22, align = 0, overflow = 1, shrinkMode = 1, value = get_total_text,     outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_gauge_hdr", font = "bni_bold", size = 22, align = 0, overflow = 1, shrinkMode = 1, value = get_gauge_hdr_text, outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_judge_vh",  font = "bni_bold", size = 21, align = 0, overflow = 1, shrinkMode = 1, value = function() return "VERY HARD" end, outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_judge_hd",  font = "bni_bold", size = 21, align = 0, overflow = 1, shrinkMode = 1, value = function() return "HARD"      end, outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_judge_nm",  font = "bni_bold", size = 21, align = 0, overflow = 1, shrinkMode = 1, value = function() return "NORMAL"    end, outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_judge_ez",  font = "bni_bold", size = 21, align = 0, overflow = 1, shrinkMode = 1, value = function() return "EASY"      end, outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_judge_ve",  font = "bni_bold", size = 21, align = 0, overflow = 1, shrinkMode = 1, value = function() return "VERY EASY" end, outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_judge_na",  font = "bni_bold", size = 21, align = 0, overflow = 1, shrinkMode = 1, value = function() return "---"       end, outlineColor = "080C1ACC", outlineWidth = 1},
+		{id = "txt_title",  font = "bni_bold", size = 32, align = 0, overflow = 1, shrinkMode = 1, ref = 12},
+		{id = "txt_artist", font = "bni_bold", size = 20, align = 0, overflow = 1, shrinkMode = 1, ref = 16},
+		{id = "txt_table",  font = "bni_bold", size = 20, align = 0, overflow = 1, shrinkMode = 1, value = get_table_text, outlineColor = "000000CC", outlineWidth = 1},
+		{id = "txt_target", font = "bni_bold", size = 19, align = 0, overflow = 1, shrinkMode = 1, ref = 3},
+		{id = "txt_irname", font = "bni_bold", size = 16, align = 0, overflow = 1, ref = 1020},
+	}
+	for i = 1, 10 do
+		table.insert(skin.text, {id = "ir_name_" .. i,     font = "bni_bold", size = 19, align = 0, overflow = 1, ref = 119 + i})
+		table.insert(skin.text, {id = "ir_name_you_" .. i, font = "bni_bold", size = 19, align = 0, overflow = 1, ref = 119 + i})
+	end
+
+	skin.graph = {
+		{id = "bar_rate_hdr",  src = "res_ranks", x = 640, y = 900, w = 764, h = 17, angle = 0, value = function()
+			return math.min(1.0, math.max(0.0, get_score_rate_x100() / 10000.0))
+		end},
+		{id = "bar_rate_rank", src = "res_ranks", x = 640, y = 900, w = 764, h = 17, angle = 0, value = function()
+			return math.min(1.0, math.max(0.0, get_score_rate_x100() / 10000.0))
+		end},
+		{id = "bar_rate_hdr_fail",  src = "res_ranks", x = 640, y = 990, w = 764, h = 17, angle = 0, value = function()
+			return math.min(1.0, math.max(0.0, get_score_rate_x100() / 10000.0))
+		end},
+		{id = "bar_rate_rank_fail", src = "res_ranks", x = 640, y = 990, w = 764, h = 17, angle = 0, value = function()
+			return math.min(1.0, math.max(0.0, get_score_rate_x100() / 10000.0))
+		end},
+		{id = "bar_fast", src = "res_ranks", x = 640, y = 932, w = 396, h = 18, angle = 0, value = function()
+			local f, s = main_state.number(423), main_state.number(424)
+			if not valid_num(f) or f < 0 then f = 0 end
+			if not valid_num(s) or s < 0 then s = 0 end
+			if f + s == 0 then return 0.5 end
+			return f / (f + s)
+		end},
+		{id = "bar_slow", src = "res_ranks", x = 640, y = 958, w = 396, h = 18, angle = 0, value = function()
+			return 1.0
+		end},
+	}
+
+	skin.gaugegraph = {
+		{
+			id = "res_gaugegraph",
+			assistClearBGColor = "221436", assistAndEasyFailBGColor = "241222",
+			grooveFailBGColor  = "122038", grooveClearAndHardBGColor = "221428",
+			exHardBGColor      = "28200E", hazardBGColor = "2A1022",
+			assistClearLineColor = "D47EFF", assistAndEasyFailLineColor = "58F28A",
+			grooveFailLineColor  = "46D8FF", grooveClearAndHardLineColor = "FF5A78",
+			exHardLineColor      = "FFD852", hazardLineColor = "FF54BA",
+			borderlineColor      = "44E8DC", borderColor = "345478",
+			delay = 0, lineWidth = 2,
+		},
+		{
+			id = "res_gaugegraph_zoom",
+			assistClearBGColor = "221436", assistAndEasyFailBGColor = "241222",
+			grooveFailBGColor  = "122038", grooveClearAndHardBGColor = "221428",
+			exHardBGColor      = "28200E", hazardBGColor = "2A1022",
+			assistClearLineColor = "D47EFF", assistAndEasyFailLineColor = "58F28A",
+			grooveFailLineColor  = "46D8FF", grooveClearAndHardLineColor = "FF5A78",
+			exHardLineColor      = "FFD852", hazardLineColor = "FF54BA",
+			borderlineColor      = "44E8DC", borderColor = "345478",
+			delay = 0, lineWidth = 3,
+		},
+	}
+
+	skin.slider = {
+		{id = "ir_scrollbar", src = "res_ir_panel", x = 1530, y = 680, w = 14, h = 62, angle = 2, range = 434, type = 8, changeable = true},
+	}
+
+	-- =========================================================================
+	-- DESTINATION LAYOUT (1920 x 1080) — BniTHM
+	-- =========================================================================
+	local dst = {
+		-- 背景 & メインフレーム
+		-- CLEAR時: ベースとして「CLEAR背景」を描画し、AAA/AA/A用フォルダにPNGがある場合のみ上から重ねて表示
+		-- (該当ランクのフォルダが空の場合、およびB以下でクリアした場合は自動的にCLEAR背景を参照)
+		{id = "bg_clear_img",     op = {90},      filter = 1, dst = {{x = 0, y = 0, w = 1920, h = 1080}}},
+		{id = "bg_clear_aaa_img", op = {90}, filter = 1, draw = function() return get_cur_rank_idx() == 1 end, dst = {{x = 0, y = 0, w = 1920, h = 1080}}},
+		{id = "bg_clear_aa_img",  op = {90}, filter = 1, draw = function() return get_cur_rank_idx() == 2 end, dst = {{x = 0, y = 0, w = 1920, h = 1080}}},
+		{id = "bg_clear_a_img",   op = {90}, filter = 1, draw = function() return get_cur_rank_idx() == 3 end, dst = {{x = 0, y = 0, w = 1920, h = 1080}}},
+		{id = "bg_fail_img",      op = {91},      filter = 1, dst = {{x = 0, y = 0, w = 1920, h = 1080}}},
+		-- プレイヤー欄背景 (デフォルト白/グレー下地は UI背景透過度 に連動 / bg/player/*.png 選択時はカスタム画像を表示)
+		{id = "player_bg_default",      op = {-91}, filter = 1, dst = {{x = 21, y = ybr(47, 136), w = 414, h = 136, a = ui_bg_alpha}}},
+		{id = "player_bg_default_fail", op = {91},  filter = 1, dst = {{x = 21, y = ybr(47, 136), w = 414, h = 136, a = ui_bg_alpha}}},
+		(is_bmz
+			and {id = "bg_player_img", filter = 1, stretch = 3, dst = {{
+				x = 22, y = ybr(47, 135), w = 412, h = 135,
+				clip_x = 22, clip_y = ybr(47, 135), clip_w = 412, clip_h = 135,
+			}}}
+			or  {id = "bg_player_img", filter = 1, stretch = 0, dst = {{
+				x = 22, y = ybr(47, 135), w = 412, h = 135,
+			}}}),
+		-- UI パネル背景レイヤー (UI背景透過度 で段階的に透過) + 前景枠線・リボン・ラベルレイヤー (常に不透明)
+		{id = "res_frame",         op = {-91}, dst = {{x = 0, y = 0, w = 1920, h = 1080, a = ui_bg_alpha}}},
+		{id = "res_frame_fail",    op = {91},  dst = {{x = 0, y = 0, w = 1920, h = 1080, a = ui_bg_alpha}}},
+		{id = "res_frame_fg",      op = {-91}, dst = {{x = 0, y = 0, w = 1920, h = 1080}}},
+		{id = "res_frame_fail_fg", op = {91},  dst = {{x = 0, y = 0, w = 1920, h = 1080}}},
+		-- 下部ガイド (多言語対応鍵盤ガイド＆決定ボタン文言)
+		{id = "footer_guide_clear", op = {-91}, filter = 1, dst = {{x = 28,   y = ybr(1027, 44), w = 1240, h = 44}}},
+		{id = "footer_guide_fail",  op = {91},  filter = 1, dst = {{x = 28,   y = ybr(1027, 44), w = 1240, h = 44}}},
+		{id = "footer_decide_text", op = {-91}, filter = 1, dst = {{x = 1330, y = ybr(1026, 44), w = 460,  h = 44}}},
+		{id = "footer_decide_text", op = {91},  filter = 1, dst = {{x = 1330, y = ybr(1026, 44), w = 460,  h = 44, r = 235, g = 238, b = 246}}},
+
+		-- TOP HEADER LEFT (10%スリム化 RESULT Card: x=18..438, w=420 / DATE: 00.00.00  00:00)
+		{id = "txt_player",    filter = 1, dst = {{x = 46,  y = ybr(76, 34), w = 172, h = 34, r = c_player_r, g = c_player_g, b = c_player_b}}},
+		{id = "txt_date",      filter = 1, dst = {{x = 232, y = ybr(81, 26), w = 192, h = 26, r = c_player_r, g = c_player_g, b = c_player_b}}},
+		{id = "clear_pill_best", filter = 1, dst = {{x = 80,  y = ybr(141, 29), w = 150, h = 29}}},
+		{id = "ico_arrow_player", filter = 1, dst = {{x = 237, y = ybr(147, 17), w = 17,  h = 17}}},
+		{id = "clear_pill_now",  filter = 1, dst = {{x = 261, y = ybr(141, 29), w = 150, h = 29}}},
+
+		-- TOP HEADER CENTER (Clear Gauge Bar: x=456..1148 — GAUGE種別 / TOTAL / JUDGE RANK / GAUGE%)
+		{id = "opt_gauge_type", filter = 1, dst = {{x = 466,  y = ybr(15, 28), w = 152, h = 28}}},
+		{id = "txt_total",      op = {-91}, filter = 1, dst = {{x = 701,  y = ybr(16, 26), w = 62,  h = 26, r = 248, g = 252, b = 255}}},
+		{id = "txt_total",      op = {91},  filter = 1, dst = {{x = 701,  y = ybr(16, 26), w = 62,  h = 26, r = 208, g = 216, b = 232}}},
+		{id = "txt_judge_vh",   op = {180}, filter = 1, dst = {{x = 852,  y = ybr(16, 26), w = 124, h = 26, r = 255, g = 104, b = 138}}},
+		{id = "txt_judge_hd",   op = {181}, filter = 1, dst = {{x = 852,  y = ybr(16, 26), w = 124, h = 26, r = 255, g = 178, b = 82}}},
+		{id = "txt_judge_nm",   op = {182}, filter = 1, dst = {{x = 852,  y = ybr(16, 26), w = 124, h = 26, r = 104, g = 234, b = 255}}},
+		{id = "txt_judge_ez",   op = {183}, filter = 1, dst = {{x = 852,  y = ybr(16, 26), w = 124, h = 26, r = 118, g = 246, b = 146}}},
+		{id = "txt_judge_ve",   op = {184}, filter = 1, dst = {{x = 852,  y = ybr(16, 26), w = 124, h = 26, r = 196, g = 255, b = 214}}},
+		{id = "txt_judge_na",   filter = 1, draw = is_judge_rank_unknown, dst = {{x = 852, y = ybr(16, 26), w = 124, h = 26, r = 186, g = 198, b = 220}}},
+		{id = "txt_gauge_hdr",  op = {-91}, filter = 1, dst = {{x = 1067, y = ybr(16, 26), w = 72,  h = 26, r = 255, g = 226, b = 98}}},
+		{id = "txt_gauge_hdr",  op = {91},  filter = 1, dst = {{x = 1067, y = ybr(16, 26), w = 72,  h = 26, r = 210, g = 196, b = 152}}},
+		-- 中央クリアゲージバナー (6キー等のゲージタイプ切替＆残量%にリアルタイム連動 / 未取得時のみ ref=370 へフォールバック)
+		{id = "clear_banner_now", filter = 1, draw = function() return get_gauge_band() < 0 end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_row_1",         filter = 1, draw = function() return get_gauge_band() == 0 end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b1_fc",     filter = 1, draw = function() return get_gauge_band() == 1 and get_hazard_clear_kind() == 8  end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b1_pf",     filter = 1, draw = function() return get_gauge_band() == 1 and get_hazard_clear_kind() == 9  end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b1_mx",     filter = 1, draw = function() return get_gauge_band() == 1 and get_hazard_clear_kind() == 10 end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b2_fc",     filter = 1, draw = function() return get_gauge_band() == 2 and not is_assist_clear_play() and get_hazard_clear_kind() == 8  end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b2_pf",     filter = 1, draw = function() return get_gauge_band() == 2 and not is_assist_clear_play() and get_hazard_clear_kind() == 9  end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b2_mx",     filter = 1, draw = function() return get_gauge_band() == 2 and not is_assist_clear_play() and get_hazard_clear_kind() == 10 end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b2_as",     filter = 1, draw = function() return get_gauge_band() == 2 and is_assist_clear_play() end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b3_fc",     filter = 1, draw = function() return get_gauge_band() == 3 and not is_assist_clear_play() and get_hazard_clear_kind() == 8  end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b3_pf",     filter = 1, draw = function() return get_gauge_band() == 3 and not is_assist_clear_play() and get_hazard_clear_kind() == 9  end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b3_mx",     filter = 1, draw = function() return get_gauge_band() == 3 and not is_assist_clear_play() and get_hazard_clear_kind() == 10 end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "cb_set_b3_as",     filter = 1, draw = function() return get_gauge_band() == 3 and is_assist_clear_play() end, loop = 250, dst = {
+			{time = 0,   x = 530, y = ybr(59, 78), w = 544, h = 78, a = 0, acc = 2},
+			{time = 250, a = 255},
+		}},
+		{id = "bar_rate_hdr",      op = {-91}, filter = 1, dst = {{x = 530, y = ybr(152, 17), w = 544, h = 17}}},
+		{id = "bar_rate_hdr_fail", op = {91},  filter = 1, dst = {{x = 530, y = ybr(152, 17), w = 544, h = 17}}},
+
+		-- TOP HEADER RIGHT (横拡張 CHART INFO Card: x=1166..1902, w=736 [+60px拡張])
+		{id = "chart_info_sep", filter = 1, draw = has_table_text, dst = {{x = 1297, y = ybr(18, 22), w = 4,   h = 22}}},
+		{id = "txt_table",      filter = 1, draw = has_table_text, dst = {{x = 1311, y = ybr(17, 24), w = 578, h = 24, r = 255, g = 224, b = 112}}},
+		{id = -100, op = {191}, filter = 1, dst = {{x = 1178, y = ybr(54, 120), w = 120, h = 120}}},
+		{id = "txt_title",      filter = 1, dst = {{x = 1312, y = ybr(99, 36),  w = 476, h = 36, r = c_title_r,  g = c_title_g,  b = c_title_b}}},
+		{id = "txt_artist",     filter = 1, dst = {{x = 1312, y = ybr(142, 22), w = 476, h = 22, r = c_artist_r, g = c_artist_g, b = c_artist_b}}},
+		{id = "val_level",      filter = 1, dst = {{x = 1805, y = ybr(95, 62),  w = 40,  h = 62}}},
+
+		-- ① LEFT TOP: FULL-WIDTH SCORE CARD (x=76..956, y=218..468, w=880)
+		{id = "val_ex_best", filter = 1, dst = {{x = 552, y = ybr(236, 42), w = 28, h = 42}}},
+		{id = "val_ex_diff", filter = 1, draw = function() return get_ex_diff() ~= 0 end, dst = {{x = 766, y = ybr(237, 40), w = 26, h = 40}}},
+		{id = "sym_pzero",   filter = 1, draw = function() return get_ex_diff() == 0 end, dst = {{x = 858, y = ybr(237, 40), w = 52, h = 40}}},
+		{id = "badge_new_record", filter = 1, draw = function() return get_ex_diff() > 0 end, loop = 500, dst = {
+			{time = 0,   x = 94, y = ybr(298, 19), w = 844, h = 19, a = 215},
+			{time = 250, a = 255},
+			{time = 500, a = 215},
+		}},
+		{id = "val_ex_big", op = {-91}, filter = 1, loop = 260, dst = {
+			{time = 0,   x = 329, y = ybr(329, 119), w = 75, h = 119, a = 0, acc = 2},
+			{time = 260, a = 255},
+		}},
+		{id = "val_ex_big_fail", op = {91}, filter = 1, loop = 260, dst = {
+			{time = 0,   x = 329, y = ybr(329, 119), w = 75, h = 119, a = 0, acc = 2},
+			{time = 260, a = 255},
+		}},
+
+		-- ②-A LEFT MIDDLE: MISS COUNT (均等3分割: x=76..362, w=286 / 過去=グレー・現在=クリムゾン色分け)
+		{id = "miss_hi_badge", filter = 1, draw = is_miss_updated, dst = {{x = 270, y = ybr(491, 21), w = 80, h = 21}}},
+		{id = "val_miss_best", filter = 1, dst = {{x = 79,  y = ybr(540, 29), w = 18, h = 29}}},
+		{id = "miss_hi_box",   filter = 1, draw = is_miss_updated, loop = 800, dst = {
+			{time = 0,   x = 168, y = ybr(532, 44), w = 96, h = 44, a = 225},
+			{time = 400, a = 255},
+			{time = 800, a = 225},
+		}},
+		{id = "val_miss_cur",      filter = 1, draw = is_miss_worse,   dst = {{x = 172, y = ybr(537, 34), w = 22, h = 34}}},
+		{id = "val_miss_cur_same", filter = 1, draw = is_miss_same,    dst = {{x = 172, y = ybr(537, 34), w = 22, h = 34}}},
+		{id = "val_miss_cur_hi",   filter = 1, draw = is_miss_updated, dst = {{x = 172, y = ybr(537, 34), w = 22, h = 34}}},
+		{id = "val_miss_diff",   filter = 1, draw = function() return get_miss_diff() ~= 0 end, dst = {{x = 272, y = ybr(542, 25), w = 16, h = 25}}},
+		{id = "sym_pzero",       filter = 1, draw = function() return get_miss_diff() == 0 end, dst = {{x = 314, y = ybr(542, 25), w = 32, h = 25}}},
+		{id = "val_cbreak",      filter = 1, dst = {{x = 268, y = ybr(593, 30), w = 20, h = 30}}},
+
+		-- ②-B CENTER MIDDLE: MAX COMBO & TARGET (均等3分割: x=373..659, w=286)
+		{id = "val_maxcombo",    filter = 1, dst = {{x = 398, y = ybr(537, 35), w = 23, h = 35}}},
+		{id = "val_totalnotes",  filter = 1, dst = {{x = 542, y = ybr(543, 27), w = 18, h = 27}}},
+		{id = "txt_target",      filter = 1, dst = {{x = 424, y = ybr(599, 20), w = 92, h = 20, r = c_target_r, g = c_target_g, b = c_target_b}}},
+		{id = "val_target_sc",   filter = 1, dst = {{x = 515, y = ybr(597, 22), w = 13, h = 22}}},
+		{id = "val_target_diff", filter = 1, dst = {{x = 575, y = ybr(597, 22), w = 13, h = 22}}},
+
+		-- ②-C RIGHT MIDDLE: GAUGE 推移グラフ (均等3分割: x=670..956, w=286)
+		{id = "val_gauge_card", filter = 1, dst = {{x = 856, y = ybr(487, 30), w = 21, h = 30}}},
+		{id = "sym_pct_dark",   filter = 1, dst = {{x = 921, y = ybr(492, 24), w = 22, h = 24}}},
+		{id = "res_gaugegraph", draw = is_gauge_zoom_closed, dst = {{x = 684, y = ybr(528, 90), w = 258, h = 90}}},
+
+		-- ③ LEFT BOTTOM: JUDGEMENT (x=76..956, w=880)
+		{id = "val_fast", filter = 1, dst = {{x = 580, y = ybr(722, 56), w = 29, h = 56}}},
+		{id = "val_slow", filter = 1, dst = {{x = 784, y = ybr(722, 56), w = 29, h = 56}}},
+		{id = "bar_slow", filter = 1, dst = {{x = 546, y = ybr(816, 18), w = 394, h = 18}}},
+		{id = "bar_fast", filter = 1, dst = {{x = 546, y = ybr(816, 18), w = 394, h = 18}}},
+		{id = "opt_arrange_1p", filter = 1, dst = {{x = 786, y = ybr(860, 26), w = 140, h = 26}}},
+
+		-- ④ RIGHT TOP: EXPANDED RANK CARD (x=984..1844, y=218..632 — 下端を左3枠と一致!)
+		{id = "badge_rank_new",     filter = 1, draw = function() return is_ir_detail_closed() and get_ex_diff() > 0 end, dst = {{x = 1414, y = ybr(236, 30), w = 112, h = 30}}},
+		{id = "val_rank_diff",                  filter = 1, draw = is_rank_diff_nonzero, dst = {{x = 1316, y = ybr(556, 26), w = 18, h = 26}}},
+		{id = "sym_pzero",                      filter = 1, draw = is_rank_diff_zero,    dst = {{x = 1316, y = ybr(556, 26), w = 34, h = 26}}},
+		{id = "bar_rate_rank",      op = {-91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1022, y = ybr(590, 12), w = 784, h = 12}}},
+		{id = "bar_rate_rank_fail", op = {91},  filter = 1, draw = is_ir_detail_closed, dst = {{x = 1022, y = ybr(590, 12), w = 784, h = 12}}},
+
+		-- ⑤ RIGHT MIDDLE: SCORE RATE CARD (数値本体は下の use_rate_tiers 分岐で描画)
+
+		-- サイド丸矢印メダリオン (84x84)
+		{id = "rate_arrow_flat_l", op = {-91}, filter = 1, draw = function() return is_ir_detail_closed() and is_rate_not_updated() end, dst = {{x = 1040, y = ybr(729, 84), w = 84, h = 84}}},
+		{id = "rate_arrow_flat_r", op = {-91}, filter = 1, draw = function() return is_ir_detail_closed() and is_rate_not_updated() end, dst = {{x = 1704, y = ybr(729, 84), w = 84, h = 84}}},
+		{id = "rate_arrow_fail_l", op = {91},  filter = 1, draw = function() return is_ir_detail_closed() and is_rate_not_updated() end, dst = {{x = 1040, y = ybr(729, 84), w = 84, h = 84}}},
+		{id = "rate_arrow_fail_r", op = {91},  filter = 1, draw = function() return is_ir_detail_closed() and is_rate_not_updated() end, dst = {{x = 1704, y = ybr(729, 84), w = 84, h = 84}}},
+		{id = "rate_arrow_up", filter = 1, draw = function() return is_ir_detail_closed() and is_rate_updated() end, loop = 1000, dst = {
+			{time = 0,    x = 1040, y = ybr(729, 84), w = 84, h = 84, a = 232},
+			{time = 500,  a = 255},
+			{time = 1000, a = 232},
+		}},
+		{id = "rate_arrow_up", filter = 1, draw = function() return is_ir_detail_closed() and is_rate_updated() end, loop = 1000, dst = {
+			{time = 0,    x = 1704, y = ybr(729, 84), w = 84, h = 84, a = 232},
+			{time = 500,  a = 255},
+			{time = 1000, a = 232},
+		}},
+
+		-- ⑥ RIGHT BOTTOM: HORIZONTAL IR RANKING CARD (x=984..1844, y=876..986, h=110 [80%高!])
+		{id = "txt_irname",      op = {51},  filter = 1, dst = {{x = 1158, y = ybr(885, 18), w = 340, h = 18, r = 246, g = 252, b = 255}}},
+		{id = "ir_stat_ok",                  filter = 1, draw = is_ir_complete, dst = {{x = 1694, y = ybr(883, 22), w = 136, h = 22}}},
+		{id = "ir_stat_sending",             filter = 1, draw = is_ir_sending,  dst = {{x = 1694, y = ybr(883, 22), w = 136, h = 22}}},
+		{id = "ir_stat_fail",                filter = 1, draw = is_ir_failed,   dst = {{x = 1694, y = ybr(883, 22), w = 136, h = 22}}},
+		{id = "ir_stat_offline", op = {-51}, filter = 1,                        dst = {{x = 1694, y = ybr(883, 22), w = 136, h = 22}}},
+		{id = "val_ir_myrank",               filter = 1, draw = is_ir_complete, dst = {{x = 1176, y = ybr(928, 34), w = 22,  h = 34}}},
+		{id = "ir_slash",                    filter = 1, draw = is_ir_complete, dst = {{x = 1272, y = ybr(930, 30), w = 20,  h = 30}}},
+		{id = "val_ir_total",                filter = 1, draw = is_ir_complete, dst = {{x = 1296, y = ybr(933, 28), w = 18,  h = 28}}},
+		{id = "ir_mini_sending",             filter = 1, draw = is_ir_sending,  dst = {{x = 1200, y = ybr(930, 30), w = 156, h = 30}}},
+		{id = "ir_mini_fail",                filter = 1, draw = is_ir_failed,   dst = {{x = 1200, y = ybr(930, 30), w = 156, h = 30}}},
+		{id = "ir_mini_offline", op = {-51}, filter = 1,                        dst = {{x = 1200, y = ybr(930, 30), w = 156, h = 30}}},
+		-- 詳細ボタン (閉時: 開くボタン / 開時: 閉じるボタン、相互排他 + 多言語ラベル重ね描画)
+		{id = "btn_ir_vis_close",                 filter = 1, draw = is_ir_detail_open,   dst = {{x = 1540, y = ybr(926, 38), w = 268, h = 38}}},
+		{id = "lbl_ir_close",                     filter = 1, draw = is_ir_detail_open,   dst = {{x = 1540, y = ybr(926, 38), w = 268, h = 38}}},
+		{id = "btn_ir_vis_open",      op = {-91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1540, y = ybr(926, 38), w = 268, h = 38}}},
+		{id = "lbl_ir_open",          op = {-91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1540, y = ybr(926, 38), w = 268, h = 38, r = is_classic and 248 or 255, g = is_classic and 232 or 255, b = is_classic and 82 or 255}}},
+		{id = "btn_ir_vis_open_fail", op = {91},  filter = 1, draw = is_ir_detail_closed, dst = {{x = 1540, y = ybr(926, 38), w = 268, h = 38}}},
+		{id = "lbl_ir_open",          op = {91},  filter = 1, draw = is_ir_detail_closed, dst = {{x = 1540, y = ybr(926, 38), w = 268, h = 38, r = is_classic and 196 or 236, g = is_classic and 176 or 240, b = is_classic and 130 or 250}}},
+	}
+
+	-- PLAYER枠右上 段位バナー描画 (1〜4個を右端 x=430 基準で自動右詰め配置)
+	if #active_dan_badges > 0 then
+		local bw, bh, gap = 70, 26, 6
+		local total_w = #active_dan_badges * bw + (#active_dan_badges - 1) * gap
+		local start_x = 430 - total_w
+		for idx, bid in ipairs(active_dan_badges) do
+			local bx = start_x + (idx - 1) * (bw + gap)
+			table.insert(dst, {id = bid, op = {-91}, filter = 1, dst = {{x = bx, y = ybr(16, bh), w = bw, h = bh}}})
+			table.insert(dst, {id = bid, op = {91},  filter = 1, dst = {{x = bx, y = ybr(16, bh), w = bw, h = bh, r = 228, g = 232, b = 242}}})
+		end
+	end
+
+	-- 譜面難易度帯 (Header Right)
+	for _, info in ipairs({
+		{"diff_other", 150}, {"diff_beginner", 151}, {"diff_normal", 152},
+		{"diff_hyper", 153}, {"diff_another", 154},  {"diff_insane", 155},
+	}) do
+		table.insert(dst, {id = info[1], op = {info[2]}, filter = 1, dst = {{x = 1310, y = ybr(54, 36), w = 478, h = 36}}})
+	end
+
+	-- 判定内訳 6 行のサテン調数値 (左端縮小に合わせて x=362)
+	for idx, vid in ipairs({"val_pgreat", "val_great", "val_good", "val_bad", "val_poor", "val_kpoor"}) do
+		local ry = 664 + (idx - 1) * 51
+		table.insert(dst, {id = vid, filter = 1, dst = {{x = 362, y = ybr(ry + 6, 39), w = 30, h = 39}}})
+	end
+
+	-- SCORE RATE 数字描画 (ON: レート段階色分け・FAILEDシルバー固定 / OFF: 各テーマ標準デザイン)
+	if use_rate_tiers then
+		for t_idx = 1, 6 do
+			local tier_k = t_idx
+			local draw_tier = function() return is_ir_detail_closed() and get_score_rate_tier() == tier_k end
+			table.insert(dst, {id = "val_rt_i_" .. tier_k,   op = {-91}, filter = 1, draw = draw_tier, dst = {{x = 1212, y = ybr(703, 84), w = 54, h = 84}}})
+			table.insert(dst, {id = "sym_dot_rt_" .. tier_k, op = {-91}, filter = 1, draw = draw_tier, dst = {{x = 1376, y = ybr(707, 80), w = 20, h = 80}}})
+			table.insert(dst, {id = "val_rt_d_" .. tier_k,   op = {-91}, filter = 1, draw = draw_tier, dst = {{x = 1396, y = ybr(703, 84), w = 54, h = 84}}})
+			table.insert(dst, {id = "sym_pct_rt_" .. tier_k, op = {-91}, filter = 1, draw = draw_tier, dst = {{x = 1510, y = ybr(723, 58), w = 46, h = 58}}})
+		end
+		table.insert(dst, {id = "val_rt_i_fail",   op = {91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1212, y = ybr(703, 84), w = 54, h = 84}}})
+		table.insert(dst, {id = "sym_dot_rt_fail", op = {91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1376, y = ybr(707, 80), w = 20, h = 80}}})
+		table.insert(dst, {id = "val_rt_d_fail",   op = {91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1396, y = ybr(703, 84), w = 54, h = 84}}})
+		table.insert(dst, {id = "sym_pct_rt_fail", op = {91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1510, y = ybr(723, 58), w = 46, h = 58}}})
+	else
+		table.insert(dst, {id = "val_rate_i",        op = {-91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1212, y = ybr(703, 84), w = 54, h = 84}}})
+		table.insert(dst, {id = "sym_dot_rate",      op = {-91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1376, y = ybr(707, 80), w = 20, h = 80}}})
+		table.insert(dst, {id = "val_rate_d",        op = {-91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1396, y = ybr(703, 84), w = 54, h = 84}}})
+		table.insert(dst, {id = "sym_pct_rate",      op = {-91}, filter = 1, draw = is_ir_detail_closed, dst = {{x = 1510, y = ybr(723, 58), w = 46, h = 58}}})
+		table.insert(dst, {id = "val_rate_i_fail",   op = {91},  filter = 1, draw = is_ir_detail_closed, dst = {{x = 1212, y = ybr(703, 84), w = 54, h = 84}}})
+		table.insert(dst, {id = "sym_dot_rate_fail", op = {91},  filter = 1, draw = is_ir_detail_closed, dst = {{x = 1376, y = ybr(707, 80), w = 20, h = 80}}})
+		table.insert(dst, {id = "val_rate_d_fail",   op = {91},  filter = 1, draw = is_ir_detail_closed, dst = {{x = 1396, y = ybr(703, 84), w = 54, h = 84}}})
+		table.insert(dst, {id = "sym_pct_rate_fail", op = {91},  filter = 1, draw = is_ir_detail_closed, dst = {{x = 1510, y = ybr(723, 58), w = 46, h = 58}}})
+	end
+
+	-- DJ LEVEL (Best ▶ Now & 特大プリズムランク)
+	local sm_best_ids = {"rank_sm_best_aaa","rank_sm_best_aa","rank_sm_best_a","rank_sm_best_b","rank_sm_best_c","rank_sm_best_d","rank_sm_best_e","rank_sm_best_f"}
+	local sm_ids = {"rank_sm_aaa","rank_sm_aa","rank_sm_a","rank_sm_b","rank_sm_c","rank_sm_d","rank_sm_e","rank_sm_f"}
+	local bg_ids = {"rank_big_aaa","rank_big_aa","rank_big_a","rank_big_b","rank_big_c","rank_big_d","rank_big_e","rank_big_f"}
+	for idx = 1, 8 do
+		local r_idx = idx
+		table.insert(dst, {id = sm_best_ids[r_idx], filter = 1, draw = function() return is_ir_detail_closed() and get_best_rank_idx() == r_idx end, dst = {{x = 1610, y = ybr(233, 36), w = 104, h = 36}}})
+		table.insert(dst, {id = sm_ids[r_idx],      filter = 1, draw = function() return is_ir_detail_closed() and get_cur_rank_idx() == r_idx end,  dst = {{x = 1718, y = ybr(233, 36), w = 104, h = 36}}})
+		table.insert(dst, {id = bg_ids[r_idx], filter = 1, draw = function() return is_ir_detail_closed() and get_cur_rank_idx() == r_idx end,  loop = 280, dst = {
+			{time = 0,   x = 1049, y = ybr(283, 244), w = 730, h = 244, a = 0, acc = 2},
+			{time = 280, a = 255},
+		}})
+	end
+	for _, rk in ipairs({
+		{"MAX", "rank_sm_max"}, {"AAA", "rank_sm_aaa"}, {"AA", "rank_sm_aa"},
+		{"A",   "rank_sm_a"},   {"B",   "rank_sm_b"},   {"C",  "rank_sm_c"},
+		{"D",   "rank_sm_d"},   {"E",   "rank_sm_e"},   {"F",  "rank_sm_f"},
+	}) do
+		table.insert(dst, {id = rk[2], filter = 1, draw = is_rank_diff_target(rk[1]), dst = {{x = 1226, y = ybr(556, 26), w = 84, h = 26}}})
+	end
+
+	-- ランダムレーン 7 鍵盤タイル (LANE PATTERN: x=564..922)
+	-- [1] 常時表示の下地鍵盤 (絶対に消えない白・青・白・青・白・青・白)
+	for slot = 1, 7 do
+		local base_id = ((slot % 2) == 1) and "lane_base_white" or "lane_base_blue"
+		table.insert(dst, {
+			id = base_id, filter = 1,
+			dst = {{x = 564 + (slot - 1) * 52, y = ybr(902, 52), w = 46, h = 52}},
+		})
+	end
+	-- [2] beatoraja / LR2oraja 用: MIRROR は 7..1 固定描画 / RANDOM系は imageset (ref=450..456)
+	for slot = 1, 7 do
+		local s = slot
+		table.insert(dst, {
+			id = "lane_tile_" .. (8 - s), filter = 1,
+			draw = function() return (not is_bmz) and is_mirror_1p() end,
+			dst = {{x = 564 + (s - 1) * 52, y = ybr(902, 52), w = 46, h = 52}},
+		})
+		table.insert(dst, {
+			id = "lane_set_" .. s, filter = 1,
+			draw = function() return (not is_bmz) and is_random_1p() end,
+			dst = {{x = 564 + (s - 1) * 52, y = ybr(902, 52), w = 46, h = 52}},
+		})
+	end
+	-- [3] bmz-player 用 Lua オーバーレイ (0..6/1..7 正規化 + MIRROR + 欠損1鍵盤逆算)
+	for slot = 1, 7 do
+		table.insert(dst, {
+			id = "val_lane_" .. slot, filter = 1,
+			draw = function() return is_bmz end,
+			dst = {{x = 564 + (slot - 1) * 52, y = ybr(902, 52), w = 46, h = 52}},
+		})
+	end
+
+	-- MYBEST からの SCORE RATE 乖離表示 (center = 1414)
+	do
+		local ry_m = 804
+		local rh_m = 28
+		local w_lbl, w_gap, w_sgn, w_dig, w_dot, w_pct = 104, 8, 18, 18, 10, 24
+		local function add_rate_diff_row(suffix, nd, cond_fn)
+			local total_w = w_lbl + w_gap + w_sgn + (nd * w_dig) + w_dot + (2 * w_dig) + w_pct
+			local x0 = math.floor(1414 - total_w / 2)
+			local x_sgn = x0 + w_lbl + w_gap
+			local x_int = x_sgn + w_sgn
+			local x_dot = x_int + nd * w_dig
+			local x_dec = x_dot + w_dot
+			local x_pct = x_dec + 2 * w_dig
+			table.insert(dst, {id = "lbl_mybest",              filter = 1, draw = cond_fn, dst = {{x = x0,    y = ybr(ry_m + 1, 26), w = w_lbl, h = 26}}})
+			table.insert(dst, {id = "rd_sign_" .. suffix,      filter = 1, draw = cond_fn, dst = {{x = x_sgn, y = ybr(ry_m, rh_m),   w = w_sgn, h = rh_m}}})
+			table.insert(dst, {id = "val_rd_i" .. nd .. "_" .. suffix, filter = 1, draw = cond_fn, dst = {{x = x_int, y = ybr(ry_m, rh_m), w = w_dig, h = rh_m}}})
+			table.insert(dst, {id = "rd_dot_" .. suffix,       filter = 1, draw = cond_fn, dst = {{x = x_dot, y = ybr(ry_m, rh_m),   w = w_dot, h = rh_m}}})
+			table.insert(dst, {id = "val_rd_d_" .. suffix,     filter = 1, draw = cond_fn, dst = {{x = x_dec, y = ybr(ry_m, rh_m),   w = w_dig, h = rh_m}}})
+			table.insert(dst, {id = "rd_pct_" .. suffix,       filter = 1, draw = cond_fn, dst = {{x = x_pct, y = ybr(ry_m + 2, 24), w = w_pct, h = 24}}})
+		end
+		add_rate_diff_row("zero", 1, function() return is_ir_detail_closed() and get_rate_diff_x100() == 0 end)
+		for nd = 1, 3 do
+			local d_n = nd
+			add_rate_diff_row("pos", d_n, function()
+				return is_ir_detail_closed() and get_rate_diff_x100() > 0 and get_rate_diff_int_digits() == d_n
+			end)
+			add_rate_diff_row("neg", d_n, function()
+				return is_ir_detail_closed() and get_rate_diff_x100() < 0 and get_rate_diff_int_digits() == d_n
+			end)
+		end
+	end
+
+	-- =========================================================================
+	-- ⑦ ポップアップ IR RANKING 詳細パネル (右カラム上〜中段 x=984..1844, y=218..862)
+	--    下段の横長 IR RANKING カードは残したまま、その真上に TOP10 詳細を展開!
+	-- =========================================================================
+	table.insert(dst, {id = "ir_panel_bg",             op = {-91}, filter = 1, draw = is_ir_detail_open, dst = {{x = 984,  y = ybr(218, 644), w = 860, h = 644}}})
+	table.insert(dst, {id = "ir_panel_bg_fail",        op = {91},  filter = 1, draw = is_ir_detail_open, dst = {{x = 984,  y = ybr(218, 644), w = 860, h = 644}}})
+	table.insert(dst, {id = "txt_irname",              op = {51},  filter = 1, draw = is_ir_detail_open, dst = {{x = 1252, y = ybr(230, 22),  w = 264, h = 22, r = c_irhdr_r, g = c_irhdr_g, b = c_irhdr_b}}})
+	table.insert(dst, {id = "ir_stat_ok",                          filter = 1, draw = function() return is_ir_detail_open() and is_ir_complete() end, dst = {{x = 1554, y = ybr(228, 26), w = 144, h = 26}}})
+	table.insert(dst, {id = "ir_stat_sending",                     filter = 1, draw = function() return is_ir_detail_open() and is_ir_sending()  end, dst = {{x = 1554, y = ybr(228, 26), w = 144, h = 26}}})
+	table.insert(dst, {id = "ir_stat_fail",                        filter = 1, draw = function() return is_ir_detail_open() and is_ir_failed()   end, dst = {{x = 1554, y = ybr(228, 26), w = 144, h = 26}}})
+	table.insert(dst, {id = "ir_stat_offline",         op = {-51}, filter = 1, draw = is_ir_detail_open,                                         dst = {{x = 1554, y = ybr(228, 26), w = 144, h = 26}}})
+	table.insert(dst, {id = "btn_ir_panel_close",      op = {-91}, filter = 1, draw = is_ir_detail_open, dst = {{x = 1712, y = ybr(225, 32),  w = 118, h = 32}}})
+	table.insert(dst, {id = "btn_ir_panel_close_fail", op = {91},  filter = 1, draw = is_ir_detail_open, dst = {{x = 1712, y = ybr(225, 32),  w = 118, h = 32}}})
+	table.insert(dst, {id = "lbl_ir_panel_close",                  filter = 1, draw = is_ir_detail_open, dst = {{x = 1712, y = ybr(225, 32),  w = 118, h = 32}}})
+
+	-- 詳細パネル内サマリー (YOUR RANK / CLEAR RATE: y=272..314)
+	table.insert(dst, {id = "val_ir_myrank",    filter = 1, draw = function() return is_ir_detail_open() and is_ir_complete() end, dst = {{x = 1172, y = ybr(279, 28), w = 19, h = 28}}})
+	table.insert(dst, {id = "ir_slash",         filter = 1, draw = function() return is_ir_detail_open() and is_ir_complete() end, dst = {{x = 1254, y = ybr(280, 26), w = 18, h = 26}}})
+	table.insert(dst, {id = "val_ir_total",     filter = 1, draw = function() return is_ir_detail_open() and is_ir_complete() end, dst = {{x = 1276, y = ybr(282, 24), w = 16, h = 24}}})
+	table.insert(dst, {id = "val_ir_clearrate", filter = 1, draw = function() return is_ir_detail_open() and is_ir_complete() end, dst = {{x = 1614, y = ybr(279, 28), w = 19, h = 28}}})
+	table.insert(dst, {id = "sym_pct_dark",     filter = 1, draw = function() return is_ir_detail_open() and is_ir_complete() end, dst = {{x = 1676, y = ybr(282, 24), w = 22, h = 24}}})
+	table.insert(dst, {id = "ir_offline_card",  op = {-51}, filter = 1, draw = is_ir_detail_open, dst = {{x = 1174, y = ybr(534, 110), w = 480, h = 110}}})
+	table.insert(dst, {id = is_classic and "lbl_ir_offline_dark" or "lbl_ir_offline_light", op = {-51}, filter = 1, draw = is_ir_detail_open, dst = {{x = 1174, y = ybr(534, 110), w = 480, h = 110}}})
+
+	-- 詳細パネル 10 行ランキング (x=1002..1802, y=342..838, row h=46, pitch=50)
+	for i = 1, 10 do
+		local idx = i
+		local ry = 342 + (idx - 1) * 50
+		local r_id = 389 + idx
+		table.insert(dst, {id = "ir_row_gold",   filter = 1, draw = function() return is_ir_row_valid(idx) and main_state.number(r_id) == 1 end, dst = {{x = 1002, y = ybr(ry, 46), w = 800, h = 46}}})
+		table.insert(dst, {id = "ir_row_silver", filter = 1, draw = function() return is_ir_row_valid(idx) and main_state.number(r_id) == 2 end, dst = {{x = 1002, y = ybr(ry, 46), w = 800, h = 46}}})
+		table.insert(dst, {id = "ir_row_bronze", filter = 1, draw = function() return is_ir_row_valid(idx) and main_state.number(r_id) == 3 end, dst = {{x = 1002, y = ybr(ry, 46), w = 800, h = 46}}})
+		table.insert(dst, {id = "ir_row_you",    filter = 1, draw = function() return is_ir_my_row(idx) end,                                     dst = {{x = 1002, y = ybr(ry, 46), w = 800, h = 46}}})
+		table.insert(dst, {id = "ir_lamp_" .. idx,     filter = 1, draw = function() return is_ir_row_valid(idx) end, dst = {{x = 1010, y = ybr(ry + 5, 36),  w = 8,   h = 36}}})
+		table.insert(dst, {id = "ir_rk_" .. idx,       filter = 1, draw = function() return is_ir_row_valid(idx) end, dst = {{x = 1022, y = ybr(ry + 12, 22), w = 14,  h = 22}}})
+		table.insert(dst, {id = "ir_name_" .. idx,     filter = 1, draw = function() return is_ir_row_valid(idx) and not is_ir_my_row(idx) end, dst = {{x = 1104, y = ybr(ry + 12, 22), w = 344, h = 22, r = c_irname_r, g = c_irname_g, b = c_irname_b}}})
+		table.insert(dst, {id = "ir_name_you_" .. idx, filter = 1, draw = function() return is_ir_my_row(idx) end,                              dst = {{x = 1104, y = ybr(ry + 12, 22), w = 344, h = 22, r = c_iryou_r,  g = c_iryou_g,  b = c_iryou_b}}})
+		table.insert(dst, {id = "ir_lvl_" .. idx,      filter = 1, draw = function() return is_ir_row_valid(idx) end, dst = {{x = 1460, y = ybr(ry + 12, 22), w = 48,  h = 22}}})
+		table.insert(dst, {id = "ir_sc_" .. idx,       filter = 1, draw = function() return is_ir_row_valid(idx) end, dst = {{x = 1546, y = ybr(ry + 12, 22), w = 15,  h = 22}}})
+		table.insert(dst, {id = "ir_df_" .. idx,       filter = 1, draw = function()
+			if not is_ir_row_valid(idx) then return false end
+			return get_cur_ex() ~= main_state.number(379 + idx)
+		end, dst = {{x = 1682, y = ybr(ry + 13, 20), w = 14, h = 20}}})
+		table.insert(dst, {id = "sym_pzero",           filter = 1, draw = function()
+			if not is_ir_row_valid(idx) then return false end
+			return get_cur_ex() == main_state.number(379 + idx)
+		end, dst = {{x = 1732, y = ybr(ry + 13, 20), w = 28, h = 20}}})
+	end
+
+	table.insert(dst, {id = "ir_scrollbar", filter = 1, draw = function() return is_ir_detail_open() and is_ir_complete() end, dst = {{x = 1813, y = ybr(344, 62), w = 14, h = 62}}})
+
+	-- =========================================================================
+	-- ⑦-B ゲージ推移グラフ拡大オーバーレイ (E1[START] / キーボード2 でトグル)
+	--   右上: (942, 528) [現在グラフ右上そのまま]
+	--   左上: (374, 528) [MAX COMBO枠左辺]
+	--   左下: (374, 834) [MAX COMBO左辺 x FAST/SLOWバー底辺]
+	--   右下: (942, 834) [FAST/SLOWバー右辺 x 底辺]
+	-- =========================================================================
+	table.insert(dst, {id = "gauge_zoom_frame",      op = {-91}, filter = 1, draw = is_gauge_zoom_open, dst = {{x = 367, y = ybr(519, 322), w = 584, h = 322}}})
+	table.insert(dst, {id = "gauge_zoom_frame_fail", op = {91},  filter = 1, draw = is_gauge_zoom_open, dst = {{x = 367, y = ybr(519, 322), w = 584, h = 322}}})
+	table.insert(dst, {id = "res_gaugegraph_zoom",               draw = is_gauge_zoom_open, dst = {{x = 376, y = ybr(528, 304), w = 566, h = 304}}})
+
+	-- =========================================================================
+	-- ⑧ TRACK CLEAR / TRACK FAILED イントロ演出アニメーション (ON時・約1秒/控えめ)
+	-- =========================================================================
+	-- [CLEAR 演出: op = {90, 995}] (全体 1000ms・白フラッシュ廃止＆発光を柔らかく抑制)
+	table.insert(dst, {id = "anim_gold_px", op = {90, 995}, loop = -1, dst = {
+		{time = 0,    x = 0, y = 0, w = 1920, h = 1080, a = 78, acc = 2},
+		{time = 200,  a = 64},
+		{time = 720,  a = 52},
+		{time = 1000, a = 0},
+	}})
+	table.insert(dst, {id = "anim_clear_rays", op = {90, 995}, filter = 1, blend = 2, loop = -1, dst = {
+		{time = 0,    x = 610, y = 190, w = 700,  h = 700,  a = 0,  angle = 0,  acc = 2},
+		{time = 220,  x = 420, y = 0,   w = 1080, h = 1080, a = 92, angle = 5},
+		{time = 720,  x = 340, y = -80, w = 1240, h = 1240, a = 72, angle = 13},
+		{time = 1000, x = 300, y = -120, w = 1320, h = 1320, a = 0,  angle = 18},
+	}})
+	table.insert(dst, {id = "anim_clear_ring", op = {90, 995}, filter = 1, blend = 2, loop = -1, dst = {
+		{time = 80,  x = 760, y = 340, w = 400, h = 400, a = 0,   angle = 0,  acc = 2},
+		{time = 240, x = 620, y = 200, w = 680, h = 680, a = 115, angle = 8},
+		{time = 640, x = 440, y = 20,  w = 1040, h = 1040, a = 0, angle = 20},
+	}})
+	table.insert(dst, {id = "anim_clear_band", op = {90, 995}, filter = 1, loop = -1, dst = {
+		{time = 0,    x = 0, y = 520, w = 1920, h = 40,  a = 0,   acc = 2},
+		{time = 180,  x = 0, y = 420, w = 1920, h = 240, a = 215},
+		{time = 740,  x = 0, y = 420, w = 1920, h = 240, a = 210},
+		{time = 1000, x = 0, y = 510, w = 1920, h = 60,  a = 0},
+	}})
+	table.insert(dst, {id = "anim_clear_logo", op = {90, 995}, filter = 1, loop = -1, dst = {
+		{time = 60,   x = 327, y = 367, w = 1266, h = 346, a = 0,   acc = 2},
+		{time = 220,  x = 410, y = 390, w = 1100, h = 300, a = 250},
+		{time = 750,  x = 410, y = 390, w = 1100, h = 300, a = 250},
+		{time = 1000, x = 382, y = 382, w = 1156, h = 316, a = 0},
+	}})
+	table.insert(dst, {id = "anim_clear_glow", op = {90, 995}, filter = 1, blend = 2, loop = -1, dst = {
+		{time = 160, x = 410, y = 390, w = 1100, h = 300, a = 0,   acc = 2},
+		{time = 260, x = 396, y = 386, w = 1128, h = 308, a = 110},
+		{time = 520, x = 376, y = 380, w = 1168, h = 320, a = 0},
+	}})
+	-- 控えめな4点星スパークル (6個がゆっくり広がる)
+	local clear_stars = {
+		{"anim_star_gold",  960, 540,  500, 720, 54, 120, 880,  28},
+		{"anim_star_cyan",  960, 540, 1420, 730, 50, 140, 900, -25},
+		{"anim_star_pink",  960, 540,  460, 360, 48, 150, 890,  32},
+		{"anim_star_gold",  960, 540, 1440, 350, 56, 130, 920, -30},
+		{"anim_star_white", 960, 540,  700, 790, 42, 170, 860,  22},
+		{"anim_star_gold",  960, 540, 1220, 290, 44, 180, 880, -22},
+	}
+	for _, st in ipairs(clear_stars) do
+		local sid, x0, y0, x1, y1, sz, t0, t1, ang = st[1], st[2], st[3], st[4], st[5], st[6], st[7], st[8], st[9]
+		local tm = math.floor((t0 + t1) * 0.45)
+		table.insert(dst, {id = sid, op = {90, 995}, filter = 1, blend = 2, loop = -1, dst = {
+			{time = t0, x = x0 - sz/4, y = y0 - sz/4, w = sz/2, h = sz/2, a = 0,   angle = 0,   acc = 2},
+			{time = tm, x = (x0 + x1)/2 - sz/2, y = (y0 + y1)/2 - sz/2, w = sz, h = sz, a = 155, angle = ang/2},
+			{time = t1, x = x1 - sz/3, y = y1 - sz/3, w = sz*0.7, h = sz*0.7, a = 0, angle = ang},
+		}})
+	end
+
+	-- [FAILED 演出: op = {91, 995}] (全体 680ms・淡白でマイナス印象を抑えたクールなフェード演出)
+	table.insert(dst, {id = "anim_crimson_px", op = {91, 995}, loop = -1, dst = {
+		{time = 0,   x = 0, y = 0, w = 1920, h = 1080, a = 52, acc = 2},
+		{time = 460, a = 38},
+		{time = 680, a = 0},
+	}})
+	table.insert(dst, {id = "anim_fail_band", op = {91, 995}, filter = 1, loop = -1, dst = {
+		{time = 0,   x = 0, y = 468, w = 1920, h = 144, a = 0,   acc = 2},
+		{time = 150, x = 0, y = 456, w = 1920, h = 168, a = 175},
+		{time = 470, x = 0, y = 456, w = 1920, h = 168, a = 165},
+		{time = 680, x = 0, y = 464, w = 1920, h = 152, a = 0},
+	}})
+	table.insert(dst, {id = "anim_fail_logo", op = {91, 995}, filter = 1, loop = -1, dst = {
+		{time = 40,  x = 426, y = 394, w = 1068, h = 292, a = 0,   acc = 2},
+		{time = 170, x = 410, y = 390, w = 1100, h = 300, a = 228},
+		{time = 470, x = 410, y = 390, w = 1100, h = 300, a = 224},
+		{time = 680, x = 410, y = 390, w = 1100, h = 300, a = 0},
+	}})
+	table.insert(dst, {id = "anim_fail_glow", op = {91, 995}, filter = 1, blend = 2, loop = -1, dst = {
+		{time = 130, x = 410, y = 390, w = 1100, h = 300, a = 0,  acc = 2},
+		{time = 230, x = 406, y = 389, w = 1108, h = 302, a = 38},
+		{time = 450, x = 402, y = 388, w = 1116, h = 304, a = 0},
+	}})
+
+	table.insert(dst, {id = -110, loop = -1, dst = {
+		{time = 0,   x = 0, y = 0, w = 1920, h = 1080, a = 255, acc = 2},
+		{time = 250, a = 0},
+	}})
+	if fadeout_ms > 0 then
+		table.insert(dst, {id = -110, timer = 2, loop = fadeout_ms, dst = {
+			{time = 0,          x = 0, y = 0, w = 1920, h = 1080, a = 0},
+			{time = fadeout_ms, a = 255},
+		}})
+	end
+
+	skin.destination = dst
+	-- 統合入力監視 (E2/SELECT: IR詳細開閉 / E1[START]・キーボード2: ゲージ推移グラフ拡大トグル)
+	local has_select_api = can_read_select()
+	local prev_select    = has_select_api and is_select_pressed() or false
+	local prev_e1        = is_e1_pressed()
+	local prev_kbd2      = is_kbd_key2_pressed()
+	table.insert(skin.value, {
+		id = "ir_input_handler",
+		src = "res_ui", x = 0, y = 0, w = 1, h = 1,
+		value = function()
+			-- (1) E2 / SELECT: IRランキング詳細開閉
+			if has_select_api then
+				local now_sel = is_select_pressed()
+				if now_sel and not prev_select then
+					if Expand_op == 1 then
+						Expand_op = 2
+					elseif Expand_op == 2 then
+						Expand_op = 1
+					end
+				end
+				prev_select = now_sel
+			end
+			-- (2) E1 (bmz-player option 1920 / oraja START) & キーボード2: ゲージ推移グラフ拡大トグル
+			local now_e1   = is_e1_pressed()
+			local now_kbd2 = is_kbd_key2_pressed()
+			if (now_e1 and not prev_e1) or (now_kbd2 and not prev_kbd2) then
+				Gauge_expand = not Gauge_expand
+			end
+			prev_e1   = now_e1
+			prev_kbd2 = now_kbd2
+			return 0
+		end,
+	})
+	table.insert(skin.destination, {
+		id = "ir_input_handler",
+		dst = {{x = 0, y = 0, w = 1, h = 1, a = 0}},
+	})
+
+	return skin
+end
+
+return main()
